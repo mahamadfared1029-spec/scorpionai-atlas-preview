@@ -6,7 +6,7 @@
       "height": 1080,
       "scrollWidth": 1920,
       "innerWidth": 1920,
-      "topbarH": 52,
+      "topbarH": 0,
       "passed": true
     },
     {
@@ -15,7 +15,7 @@
       "height": 900,
       "scrollWidth": 1440,
       "innerWidth": 1440,
-      "topbarH": 52,
+      "topbarH": 0,
       "passed": true
     },
     {
@@ -24,7 +24,7 @@
       "height": 768,
       "scrollWidth": 1366,
       "innerWidth": 1366,
-      "topbarH": 52,
+      "topbarH": 0,
       "passed": true
     },
     {
@@ -33,7 +33,7 @@
       "height": 768,
       "scrollWidth": 1024,
       "innerWidth": 1024,
-      "topbarH": 52,
+      "topbarH": 0,
       "passed": true
     },
     {
@@ -42,7 +42,7 @@
       "height": 1024,
       "scrollWidth": 768,
       "innerWidth": 768,
-      "topbarH": 52,
+      "topbarH": 0,
       "passed": true
     },
     {
@@ -51,7 +51,7 @@
       "height": 932,
       "scrollWidth": 430,
       "innerWidth": 430,
-      "topbarH": 52,
+      "topbarH": 0,
       "passed": true
     },
     {
@@ -60,7 +60,7 @@
       "height": 844,
       "scrollWidth": 390,
       "innerWidth": 390,
-      "topbarH": 52,
+      "topbarH": 0,
       "passed": true
     },
     {
@@ -69,7 +69,7 @@
       "height": 800,
       "scrollWidth": 360,
       "innerWidth": 360,
-      "topbarH": 52,
+      "topbarH": 0,
       "passed": true
     }
   ],

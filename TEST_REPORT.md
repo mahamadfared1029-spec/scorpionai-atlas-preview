@@ -6,7 +6,7 @@
 | Test Suite | Status | Details |
 |---|---|---|
 | JSON & GeoJSON Schema Parse Integrity | **PASS** | 60 files checked, 0 errors |
-| JavaScript Syntax Validation (Classic + ESM) | **PASS** | 20 files checked, 0 errors |
+| JavaScript Syntax Validation (Classic + ESM) | **PASS** | 21 files checked, 0 errors |
 | Atlas Peptide & Species Counts Verified | **PASS** | peptides=1232, atlas_species=105 |
 | Taxonomy Registry Species Count Verified | **PASS** | registry_species=147 |
 | Research Gaps & Module Registry Verified | **PASS** | gaps_records=151, modules=30 |
@@ -24,4 +24,4 @@
 | Workstation Shell: All 38 Sidebar Destinations Valid | **PASS** | destinations=38, missing=[] |
 | Workstation Shell: Loading/Partial/Error/Retry & Trilingual UI | **PASS** | verified allSettled, error/partial/retry handlers, and ar/en/ckb dictionary |
 | Workstation CSS: Reduced Motion, Focus Indicators & State Tokens | **PASS** | verified prefers-reduced-motion, :focus-visible, and state tokens |
-| HTTP Asset Serving Verification (All Core & PDB Files) | **PASS** | 41 URLs checked, 0 failed |
+| HTTP Asset Serving Verification (All Core & PDB Files) | **PASS** | 43 URLs checked, 0 failed |

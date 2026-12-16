@@ -1,0 +1,129 @@
+{
+  "platform": "SCORPION X — Global Scorpion Venom Intelligence & Peptide Research Atlas",
+  "version": "3.0.0",
+  "release_date": "2026-12-16",
+  "previous_versions": [
+    "1.5.0",
+    "1.5.1",
+    "2.0.0"
+  ],
+  "datasets": [
+    {
+      "path": "data/atlas.json",
+      "bytes": 3343470,
+      "sha256": "acc5a0f07287784689d07a0e9a4c2f0c6c711601ecd33c5ae01998f83b1dfb0c"
+    },
+    {
+      "path": "data/species_taxonomy_registry.json",
+      "bytes": 663682,
+      "sha256": "ecd8ea4643d06fb8217a5198265ab60cbf73eec3fb830fdf157440f190c41b9e"
+    },
+    {
+      "path": "data/structure_registry.json",
+      "bytes": 57246,
+      "sha256": "ebde9bf581dbbae9575957c22df9c68c49a8935083d5d776ee76c1817e6f61f5"
+    },
+    {
+      "path": "data/target_registry.json",
+      "bytes": 20438,
+      "sha256": "d66638b3eafa4430aeeca2f85e4f7bd38b0847d942922d46ea413d5b4956c928"
+    },
+    {
+      "path": "data/research_gaps.json",
+      "bytes": 452385,
+      "sha256": "0bc9a4f4772471c51daceb988353fd5645b3ce8779252d6eff890a0ce66b3a96"
+    },
+    {
+      "path": "data/candidate_evidence_readiness.json",
+      "bytes": 137997,
+      "sha256": "6e98e92fa2feee3fd8fb4586a7144e8b6ab6139f62a9eafe680c0e109eb7a290"
+    },
+    {
+      "path": "data/iraq_kurdistan_scorpions.json",
+      "bytes": 11654,
+      "sha256": "2273900519ab665b411ce5aae8e2449eca9b4edd1f1bf54eb83c849ac3a7c582"
+    },
+    {
+      "path": "data/module_registry.json",
+      "bytes": 8804,
+      "sha256": "a8b9f84d36af1830ad99dfcbe9be7559d57419b9066b6cd2dc38057bd8314228"
+    },
+    {
+      "path": "downloads/atlas_master.csv",
+      "bytes": 557285,
+      "sha256": "ef8e868223a8b948eaaeccee56bd1d0e97255e12ffc40e292c12e20f6020021a"
+    },
+    {
+      "path": "downloads/atlas_master.fasta",
+      "bytes": 223263,
+      "sha256": "d90d85970dec78d6a47555822196a11e4c9e4d4c7a257d9363748755d0c33faa"
+    },
+    {
+      "path": "downloads/antimicrobial_evidence.csv",
+      "bytes": 25027,
+      "sha256": "e71e37bd78159c9833693d9ba8dbeb751fd310563237df97c4a45755ec25df81"
+    }
+  ],
+  "external_domains_readiness": [
+    {
+      "domain": "Peptide Chemical Modifications & Theoretical LC-MS/MS m/z",
+      "module": "MOD-17",
+      "status": "IMPLEMENTED_COMPUTATIONAL",
+      "note": "Real C-terminal amidation & cysteine counts from atlas.json + exact monoisotopic/average ESI m/z calculator; raw experimental mzML spectra not yet ingested."
+    },
+    {
+      "domain": "Global Pairwise Sequence Alignment & Comparison Lab",
+      "module": "MOD-18",
+      "status": "IMPLEMENTED_LOCAL",
+      "note": "Full in-browser Needleman-Wunsch global alignment & biophysical delta comparison across all 1,232 peptides."
+    },
+    {
+      "domain": "Unified Discovery Center & Discovery Radar / Uncertainty",
+      "module": "MOD-16 / MOD-19",
+      "status": "IMPLEMENTED_LOCAL",
+      "note": "10-link entity provenance profiles + automated hypothesis radar with explicit coverage uncertainty."
+    },
+    {
+      "domain": "Open Static Scientific API & SHA-256 Dataset Versioning",
+      "module": "MOD-20",
+      "status": "IMPLEMENTED_LOCAL",
+      "note": "Machine-readable JSON/CSV/FASTA/GeoJSON endpoints with verified SHA-256 checksums."
+    },
+    {
+      "domain": "Interactive 3D Scorpion Digital Anatomy",
+      "module": "Existing (#scorpion-anatomy)",
+      "status": "IMPLEMENTED_EXISTING",
+      "note": "Already integrated via scorpion-viewer/anatomy.html (reused without duplication)."
+    },
+    {
+      "domain": "Evidence-Grounded Research Assistant",
+      "module": "Existing (MOD-04)",
+      "status": "IMPLEMENTED_EXISTING",
+      "note": "Already integrated and XSS-hardened in agent.js (reused without duplication)."
+    },
+    {
+      "domain": "Venom Gland Single-Cell / Spatial Transcriptomics",
+      "module": "Planned (External Omics)",
+      "status": "PENDING_EXTERNAL_DATA",
+      "note": "Requires ingestion of public scRNA-seq matrices from NCBI GEO / ENA; no synthetic cell clusters fabricated."
+    },
+    {
+      "domain": "Experimental LC-MS/MS Spectral Libraries (mzML/MGF)",
+      "module": "Planned (External Proteomics)",
+      "status": "PENDING_EXTERNAL_DATA",
+      "note": "Requires public PRIDE / MassIVE venom proteomics datasets."
+    },
+    {
+      "domain": "Clinical Antivenom & Sting Epidemiology Registry",
+      "module": "Planned (External Clinical)",
+      "status": "PENDING_EXTERNAL_DATA",
+      "note": "Requires verified WHO / Ministry of Health / clinical trial datasets; zero clinical numbers invented."
+    },
+    {
+      "domain": "All-Atom Molecular Dynamics Trajectories",
+      "module": "Planned (External Structural)",
+      "status": "PENDING_EXTERNAL_DATA",
+      "note": "Requires GROMACS/AMBER trajectory repositories (e.g., Zenodo/MDDB) to visualize real RMSD/RMSF curves."
+    }
+  ]
+}

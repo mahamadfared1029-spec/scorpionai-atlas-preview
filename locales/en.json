@@ -85,7 +85,8 @@
     "col_pu_score": "PU Score",
     "col_actions": "Details",
     "empty_title": "No Matching Peptides Found",
-    "empty_desc": "Try loosening your search terms or resetting filters."
+    "empty_desc": "Try loosening your search terms or resetting filters.",
+    "search_placeholder": "Search Stigmurin, scorpion species, or sequence..."
   },
   "venomlab": {
     "badge": "Interactive 3D Molecular Viewer",

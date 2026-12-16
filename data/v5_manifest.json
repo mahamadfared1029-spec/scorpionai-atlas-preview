@@ -1,0 +1,82 @@
+{
+  "platform": "SCORPION X — Global Scorpion Venom Intelligence & Peptide Research Atlas",
+  "version": "5.0.0",
+  "release_date": "2026-12-16",
+  "modules_total": 30,
+  "evidence_categories": [
+    "VERIFIED_EXPERIMENTAL_EVIDENCE",
+    "PUBLISHED_OBSERVATIONAL_EVIDENCE",
+    "DATABASE_ANNOTATED",
+    "COMPUTATIONAL_CALCULATION",
+    "UNVALIDATED_HYPOTHESIS",
+    "PENDING_EXTERNAL_DATA",
+    "PENDING_BACKEND_INFRA"
+  ],
+  "dataset_checksums": [
+    {
+      "path": "data/atlas.json",
+      "bytes": 3343470,
+      "sha256": "acc5a0f07287784689d07a0e9a4c2f0c6c711601ecd33c5ae01998f83b1dfb0c"
+    },
+    {
+      "path": "data/species_taxonomy_registry.json",
+      "bytes": 663682,
+      "sha256": "ecd8ea4643d06fb8217a5198265ab60cbf73eec3fb830fdf157440f190c41b9e"
+    },
+    {
+      "path": "data/iraq_kurdistan_scorpions.json",
+      "bytes": 11654,
+      "sha256": "2273900519ab665b411ce5aae8e2449eca9b4edd1f1bf54eb83c849ac3a7c582"
+    },
+    {
+      "path": "data/structure_registry.json",
+      "bytes": 57246,
+      "sha256": "ebde9bf581dbbae9575957c22df9c68c49a8935083d5d776ee76c1817e6f61f5"
+    },
+    {
+      "path": "data/target_registry.json",
+      "bytes": 20438,
+      "sha256": "d66638b3eafa4430aeeca2f85e4f7bd38b0847d942922d46ea413d5b4956c928"
+    },
+    {
+      "path": "data/peptide_target_relationships.json",
+      "bytes": 40161,
+      "sha256": "6a15df82c22c615b72db314e205185046830edc4a0cf42252386f4306af87396"
+    },
+    {
+      "path": "data/research_gaps.json",
+      "bytes": 452385,
+      "sha256": "0bc9a4f4772471c51daceb988353fd5645b3ce8779252d6eff890a0ce66b3a96"
+    },
+    {
+      "path": "data/candidate_evidence_readiness.json",
+      "bytes": 137997,
+      "sha256": "6e98e92fa2feee3fd8fb4586a7144e8b6ab6139f62a9eafe680c0e109eb7a290"
+    },
+    {
+      "path": "data/candidate_xai_explanations.json",
+      "bytes": 285721,
+      "sha256": "0f556dc9dfe6ef0ff3253e08f35b1914ef67df62045986c56a2600b0cd5c7962"
+    },
+    {
+      "path": "data/module_registry.json",
+      "bytes": 13669,
+      "sha256": "9ddf8ee6705dcba8cc5407bd5e26cdd9a44ca46107b0f1280e2c0d7d2ba94f4c"
+    },
+    {
+      "path": "downloads/antimicrobial_evidence.csv",
+      "bytes": 25027,
+      "sha256": "e71e37bd78159c9833693d9ba8dbeb751fd310563237df97c4a45755ec25df81"
+    },
+    {
+      "path": "downloads/atlas_master.csv",
+      "bytes": 557285,
+      "sha256": "ef8e868223a8b948eaaeccee56bd1d0e97255e12ffc40e292c12e20f6020021a"
+    },
+    {
+      "path": "downloads/atlas_master.fasta",
+      "bytes": 223263,
+      "sha256": "d90d85970dec78d6a47555822196a11e4c9e4d4c7a257d9363748755d0c33faa"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "platform": "SCORPION X v4.0 — Universal Biological Intelligence & Discovery Ecosystem",
+  "version": "4.0.0",
+  "release_date": "2026-12-16",
+  "total_active_modules": 25,
+  "datasets": [
+    {
+      "path": "data/atlas.json",
+      "bytes": 3343470,
+      "sha256": "acc5a0f07287784689d07a0e9a4c2f0c6c711601ecd33c5ae01998f83b1dfb0c"
+    },
+    {
+      "path": "data/species_taxonomy_registry.json",
+      "bytes": 663682,
+      "sha256": "ecd8ea4643d06fb8217a5198265ab60cbf73eec3fb830fdf157440f190c41b9e"
+    },
+    {
+      "path": "data/structure_registry.json",
+      "bytes": 57246,
+      "sha256": "ebde9bf581dbbae9575957c22df9c68c49a8935083d5d776ee76c1817e6f61f5"
+    },
+    {
+      "path": "data/target_registry.json",
+      "bytes": 20438,
+      "sha256": "d66638b3eafa4430aeeca2f85e4f7bd38b0847d942922d46ea413d5b4956c928"
+    },
+    {
+      "path": "data/research_gaps.json",
+      "bytes": 452385,
+      "sha256": "0bc9a4f4772471c51daceb988353fd5645b3ce8779252d6eff890a0ce66b3a96"
+    },
+    {
+      "path": "data/candidate_evidence_readiness.json",
+      "bytes": 137997,
+      "sha256": "6e98e92fa2feee3fd8fb4586a7144e8b6ab6139f62a9eafe680c0e109eb7a290"
+    },
+    {
+      "path": "data/iraq_kurdistan_scorpions.json",
+      "bytes": 11654,
+      "sha256": "2273900519ab665b411ce5aae8e2449eca9b4edd1f1bf54eb83c849ac3a7c582"
+    },
+    {
+      "path": "data/module_registry.json",
+      "bytes": 11121,
+      "sha256": "3ce573c590fa76e630ce43552c9be3b1e591bffc6640f6813314bd14c653c8c9"
+    },
+    {
+      "path": "data/v3_manifest.json",
+      "bytes": 4828,
+      "sha256": "abf4320c2f892c615de5f090d1210b701ac553f413f3b4c3c965fa8db3f32632"
+    }
+  ],
+  "v4_implementation_matrix": [
+    {
+      "domain": "Peptide Fragmentation Intelligence (b/y MS/MS)",
+      "module": "MOD-21",
+      "status": "IMPLEMENTED_LOCAL",
+      "notes": "Exact monoisotopic b+/b2+ and y+/y2+ theoretical CID/HCD ion ladders + Skyline-compatible CSV export."
+    },
+    {
+      "domain": "Protein Folding, Stability & Helical Wheel Studio",
+      "module": "MOD-22",
+      "status": "IMPLEMENTED_LOCAL",
+      "notes": "Chou-Fasman Pα/Pβ/Pt, CSαβ cysteine motif detection, protease site scanner, and SVG helical wheel."
+    },
+    {
+      "domain": "Universal Research Graph (JSON-LD & GraphML)",
+      "module": "MOD-23",
+      "status": "IMPLEMENTED_LOCAL",
+      "notes": "Layered provenance subgraph connecting Family -> Species -> Peptides -> PubMed + GraphML/JSON-LD exports."
+    },
+    {
+      "domain": "Active Learning & Literature Surveillance",
+      "module": "MOD-24",
+      "status": "IMPLEMENTED_LOCAL",
+      "notes": "Uncertainty-based experiment ranking + wet-lab pre-registration JSON template + PubMed/OpenAlex/Crossref query builder."
+    },
+    {
+      "domain": "Global Scientific Data Exchange (Darwin Core)",
+      "module": "MOD-25",
+      "status": "IMPLEMENTED_LOCAL",
+      "notes": "GBIF-compatible Darwin Core TSV exporter for 147 scorpion species + BioSchemas metadata."
+    },
+    {
+      "domain": "Human Molecular Target Atlas & Translational Atlas",
+      "module": "MOD-05 / MOD-09",
+      "status": "REUSED_EXISTING",
+      "notes": "Already implemented with 11 molecular targets and 8 translational stages (reused without duplication)."
+    },
+    {
+      "domain": "3D Digital Anatomy & Structural Studio",
+      "module": "MOD-03 / MOD-11 / #scorpion-anatomy",
+      "status": "REUSED_EXISTING",
+      "notes": "Already implemented with 23 PDB/AlphaFold structures, docking twin, and 3D scorpion anatomy viewer."
+    },
+    {
+      "domain": "Neurobiology, Physiology, Sensory & Developmental Atlases",
+      "module": "Planned (External Biology)",
+      "status": "PENDING_EXTERNAL_DATA",
+      "notes": "Requires curated primary anatomical/physiological datasets and referenced literature; zero synthetic biology fabricated."
+    },
+    {
+      "domain": "Clinical Biomarkers & PK/PD Clinical Evidence",
+      "module": "Planned (External Clinical)",
+      "status": "PENDING_EXTERNAL_DATA",
+      "notes": "Requires verified clinical trial / pharmacokinetic datasets; no unsupported clinical claims invented."
+    },
+    {
+      "domain": "Protein Language Model (ESM-2/ProtT5) GPU Inference",
+      "module": "Planned (Backend GPU)",
+      "status": "PENDING_BACKEND_INFRA",
+      "notes": "Requires dedicated GPU inference server (static GitHub Pages cannot host multi-GB transformer weights)."
+    },
+    {
+      "domain": "Climate & Venom Ecology (CMIP6 / WorldClim)",
+      "module": "Planned (External Climate)",
+      "status": "PENDING_EXTERNAL_DATA",
+      "notes": "Requires WorldClim/CMIP6 bioclimatic raster layers coupled with verified GPS specimen coordinates."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# SCORPION X 5.0 — Remaining Issues & Honest Limitations
+
+1. **Managed VM Browser Policy Limitation:** Real Headless Chromium CDP execution (`tests/browser_validate.py`) could not navigate to `http://127.0.0.1` inside the cloud sandbox due to enterprise browser policy. Run `python tests/browser_validate.py` locally on your workstation to verify live pixel rendering across all 8 viewports.
+2. **Legacy `styles.css` Footprint:** `styles.css` (164 KB) still powers internal sub-layouts of `MOD-01` through `MOD-12` (`app.js`, `venomlab.js`, `docking_twin.js`) and was intentionally preserved rather than rewritten to avoid regressing working visualizations.
+3. **Unmatched Taxonomic Synonyms (6 Species):** `data/atlas.json` contains 6 species names/subspecies not matched verbatim in `data/species_taxonomy_registry.json`; surfaced transparently in `MOD-27` and Top Bar Diagnostics Popover for future manual taxonomic curation.
+4. **Deferred External Datasets (`PENDING_EXTERNAL_DATA` / `PENDING_BACKEND_INFRA`):** Single-cell venom gland transcriptomics, GROMACS/OpenMM trajectories, live clinical epidemiology feeds, and server-side RBAC remain transparently deferred until peer-reviewed datasets or backend hosting are provisioned.

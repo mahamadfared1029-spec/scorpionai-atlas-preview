@@ -630,8 +630,8 @@ class ScorpionResearchAgent {
                     <td>
                       <span class="agent-citation-text">${e.primary_citation || '—'}</span>
                       <div class="agent-ev-links" dir="ltr">
-                        ${e.pmid ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${e.pmid}/" target="_blank" rel="noopener">PMID:${e.pmid} ↗</a>` : ''}
-                        ${e.doi ? `<a href="https://doi.org/${e.doi}" target="_blank" rel="noopener">DOI ↗</a>` : ''}
+                        ${e.pmid ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${e.pmid}/" target="_blank" rel="noopener noreferrer">PMID:${e.pmid} ↗</a>` : ''}
+                        ${e.doi ? `<a href="https://doi.org/${e.doi}" target="_blank" rel="noopener noreferrer">DOI ↗</a>` : ''}
                       </div>
                     </td>
                   </tr>
@@ -652,7 +652,7 @@ class ScorpionResearchAgent {
                 <strong>${r.peptide_name} (${r.candidate_id})</strong>
                 <div class="agent-hc50-val" dir="ltr">HC50 = ${r.hc50_value}</div>
                 <div class="agent-hc50-target">${r.rbc_target}</div>
-                <div class="agent-hc50-cit">${r.citation} (<a href="https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/" target="_blank">PMID:${r.pmid} ↗</a>)</div>
+                <div class="agent-hc50-cit">${r.citation} (<a href="https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/" target="_blank" rel="noopener noreferrer">PMID:${r.pmid} ↗</a>)</div>
               </div>
             `).join('')}
           </div>
@@ -677,8 +677,8 @@ class ScorpionResearchAgent {
       `;
     }
 
-    // Format formatted direct answer with bold tags and code
-    const formattedAns = result.directAnswer
+    // Escape raw text first to prevent DOM XSS, then apply safe inline formatting
+    const formattedAns = this.escapeHTML(result.directAnswer || '')
       .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
       .replace(/`([^`]+)`/g, '<code dir="ltr">$1</code>');
 
@@ -688,7 +688,7 @@ class ScorpionResearchAgent {
           <div class="agent-prov-pill ${result.abstention ? 'abstention' : (result.provenanceClass.includes('Class A') ? 'class-a' : 'class-b')}">
             ${result.provenanceClass}
           </div>
-          <span class="agent-stamp">✓ تم التدقيق الإبستيمولوجي (0 هلوسة)</span>
+          <span class="agent-stamp">✓ استرجاع مقيد بسجلات الأطلس (Evidence-Grounded)</span>
         </div>
 
         <div class="agent-direct-answer">

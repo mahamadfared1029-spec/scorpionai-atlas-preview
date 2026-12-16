@@ -12517,7 +12517,7 @@
                       ? `${r.measured_endpoint} = ${r.measured_value} ${r.measured_unit}`
                       : '<span style="color:#64748b;">— Null</span>';
                     const ref = r.source_pmid
-                      ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${r.source_pmid}/" target="_blank" style="color:#8ec285;">PMID:${r.source_pmid}</a>`
+                      ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(r.source_pmid)}/" target="_blank" rel="noopener noreferrer" style="color:#8ec285;">PMID:${String(r.source_pmid).replace(/[<>&"]/g, "")}</a>`
                       : (r.source_citation || '—');
                     return `
                       <tr style="border-bottom: 1px solid rgba(43,61,44,0.3);">
@@ -12761,12 +12761,21 @@
             attributionControl: true
           });
 
-          // CartoDB Dark Matter tiles
-          L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; <a href="https://carto.com/">CARTO</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-            subdomains: 'abcd',
-            maxZoom: 19
+          // Resilient key-free dark basemap (Esri World Dark Gray Base) with automatic OSM fallback
+          const primaryTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+            maxZoom: 16
           }).addTo(biogeoLeafletMap);
+          let tileFallbackTriggered = false;
+          primaryTiles.on('tileerror', () => {
+            if (tileFallbackTriggered) return;
+            tileFallbackTriggered = true;
+            biogeoLeafletMap.removeLayer(primaryTiles);
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+              attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
+              maxZoom: 18
+            }).addTo(biogeoLeafletMap);
+          });
 
           biogeoMarkersLayer = L.layerGroup().addTo(biogeoLeafletMap);
         }

@@ -1,0 +1,389 @@
+/* ==========================================================================
+   SCORPION X 2.0 — Expansion Modules (Global Search, MOD-13, MOD-14, MOD-15)
+   Dark Scientific Interface (Obsidian / Graphite / Cyan / Gold)
+   ========================================================================== */
+
+.sx2-section {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sx2-header {
+  margin-bottom: 2rem;
+}
+
+.sx2-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(6, 182, 212, 0.35);
+  color: #67e8f9;
+  margin-bottom: 0.85rem;
+}
+
+.sx2-badge.gold {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.38);
+  color: #fcd34d;
+}
+
+.sx2-header h2 {
+  font-size: clamp(1.55rem, 2.8vw, 2.3rem);
+  line-height: 1.3;
+  margin: 0 0 0.75rem 0;
+  color: #f8fafc;
+}
+
+.sx2-header p {
+  color: #94a3b8;
+  max-width: 860px;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.sx2-card {
+  background: rgba(15, 23, 32, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 1.4rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.sx2-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.25rem;
+}
+
+.sx2-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.sx2-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.85rem;
+  margin: 1.2rem 0;
+}
+
+.sx2-kpi {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+}
+
+.sx2-kpi-label {
+  display: block;
+  font-size: 0.76rem;
+  color: #94a3b8;
+  margin-bottom: 0.3rem;
+}
+
+.sx2-kpi-val {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f8fafc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.sx2-kpi-sub {
+  display: block;
+  font-size: 0.72rem;
+  color: #67e8f9;
+  margin-top: 0.2rem;
+}
+
+/* Global Unified Search */
+.sx2-global-search-wrap {
+  max-width: 1320px;
+  margin: 1.5rem auto 0 auto;
+  padding: 0 1.5rem;
+}
+
+.sx2-search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  background: rgba(12, 18, 26, 0.92);
+  border: 1px solid rgba(6, 182, 212, 0.32);
+  border-radius: 14px;
+  padding: 0.85rem 1.1rem;
+}
+
+.sx2-search-bar input {
+  flex: 1 1 280px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+  border-radius: 8px;
+  padding: 0.65rem 0.95rem;
+  font-size: 0.95rem;
+}
+
+.sx2-search-bar input:focus {
+  outline: none;
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.2);
+}
+
+.sx2-search-results {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.85rem;
+}
+
+.sx2-search-group {
+  background: rgba(15, 23, 32, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  padding: 0.9rem;
+}
+
+.sx2-search-group h4 {
+  margin: 0 0 0.6rem 0;
+  font-size: 0.85rem;
+  color: #67e8f9;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding-bottom: 0.4rem;
+}
+
+.sx2-result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  color: #e2e8f0;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.sx2-result-item:hover {
+  background: rgba(6, 182, 212, 0.1);
+  border-color: rgba(6, 182, 212, 0.25);
+}
+
+/* Controls & Inputs */
+.sx2-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+  margin-bottom: 1.25rem;
+}
+
+.sx2-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1 1 180px;
+}
+
+.sx2-field label {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.sx2-field select,
+.sx2-field input,
+.sx2-field textarea {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #f8fafc;
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.88rem;
+}
+
+.sx2-field textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  min-height: 76px;
+  resize: vertical;
+  direction: ltr;
+}
+
+.sx2-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(6, 182, 212, 0.16);
+  border: 1px solid rgba(6, 182, 212, 0.45);
+  color: #a5f3fc;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.sx2-btn:hover {
+  background: rgba(6, 182, 212, 0.28);
+}
+
+.sx2-btn.gold {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+}
+
+.sx2-btn.gold:hover {
+  background: rgba(245, 158, 11, 0.28);
+}
+
+.sx2-btn.active {
+  background: #0891b2;
+  border-color: #22d3ee;
+  color: #ffffff;
+}
+
+/* Sequence Highlight Bar */
+.sx2-seq-display {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  direction: ltr;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.8rem;
+  margin: 0.85rem 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.sx2-aa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 26px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0b1117;
+}
+
+.sx2-aa.cys { background: #facc15; }
+.sx2-aa.basic { background: #60a5fa; }
+.sx2-aa.acidic { background: #f87171; }
+.sx2-aa.hydro { background: #fbbf24; opacity: 0.85; }
+.sx2-aa.polar { background: #22d3ee; opacity: 0.85; }
+
+/* Bars & Composition Charts */
+.sx2-bar-row {
+  display: grid;
+  grid-template-columns: 185px 1fr 78px;
+  gap: 0.65rem;
+  align-items: center;
+  margin-bottom: 0.55rem;
+  font-size: 0.83rem;
+}
+
+.sx2-bar-track {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.sx2-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #06b6d4, #f59e0b);
+  border-radius: 999px;
+}
+
+/* Tables & Badges */
+.sx2-table-wrap {
+  overflow-x: auto;
+  margin-top: 0.9rem;
+}
+
+.sx2-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.sx2-table th,
+.sx2-table td {
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: start;
+}
+
+.sx2-table th {
+  color: #67e8f9;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.sx2-pill {
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.sx2-pill.ok { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+.sx2-pill.warn { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+.sx2-pill.gap { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+.sx2-pill.info { background: rgba(6, 182, 212, 0.16); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.35); }
+
+.sx2-species-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sx2-species-card h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: #f8fafc;
+}
+
+.sx2-species-card .sci {
+  font-style: italic;
+  color: #67e8f9;
+  font-size: 0.9rem;
+}
+
+.sx2-meta-note {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: #fde68a;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 680px) {
+  .sx2-bar-row {
+    grid-template-columns: 125px 1fr 64px;
+    font-size: 0.78rem;
+  }
+}

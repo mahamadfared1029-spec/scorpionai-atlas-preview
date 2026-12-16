@@ -1,0 +1,349 @@
+{
+  "schema_version": "5.0.0",
+  "last_audited": "2026-12-16",
+  "modules": [
+    {
+      "id": "MOD-01",
+      "name": "Scientific Truth Mode & Epistemic Governance",
+      "data_sources": [
+        "data/atlas.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Client-side toggle separating experimental MIC records from untested background sequences."
+    },
+    {
+      "id": "MOD-02",
+      "name": "Evidence-Based Venom Knowledge Graph",
+      "data_sources": [
+        "data/atlas.json",
+        "data/peptide_target_relationships.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Covers 105 unique species present in atlas.json (subset of the 147-species global registry in MOD-08)."
+    },
+    {
+      "id": "MOD-03",
+      "name": "VenomLab 3D Molecular Visualization",
+      "data_sources": [
+        "data/structure_registry.json",
+        "data/structures/*.pdb"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Requires WebGL for 3D rendering; gracefully degrades to sequence/metadata/PDB download mode if WebGL is unavailable."
+    },
+    {
+      "id": "MOD-04",
+      "name": "Evidence-Grounded Scientific Research Assistant",
+      "data_sources": [
+        "data/atlas.json",
+        "downloads/antimicrobial_evidence.csv"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Deterministic local retrieval over curated atlas records; not a generative clinical decision system."
+    },
+    {
+      "id": "MOD-05",
+      "name": "Molecular Target Explorer",
+      "data_sources": [
+        "data/target_registry.json",
+        "data/peptide_target_relationships.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Covers 11 curated molecular target families/channels."
+    },
+    {
+      "id": "MOD-06",
+      "name": "Research Gap Analyzer",
+      "data_sources": [
+        "data/research_gaps.json",
+        "data/gap_summary_metrics.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "151 evaluated records = 146 actionable gaps + 5 non-gap records across 24 covered peptides."
+    },
+    {
+      "id": "MOD-07",
+      "name": "Evidence-Based Lead Prioritization",
+      "data_sources": [
+        "data/candidate_evidence_readiness.json",
+        "data/ranking_models_reproducibility.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Selectivity Index (SI) intentionally left Null where HC50 hemolysis curves are absent."
+    },
+    {
+      "id": "MOD-08",
+      "name": "Biogeography & Species Distribution Explorer",
+      "data_sources": [
+        "data/species_taxonomy_registry.json",
+        "data/species_occurrences.geojson",
+        "data/geographic_summary_metrics.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "147 registry species (90 with mapped coordinates, 57 null/broad/disputed); uses key-free Esri Dark Gray Base with OSM fallback."
+    },
+    {
+      "id": "MOD-09",
+      "name": "Venom-to-Medicine Translation Explorer",
+      "data_sources": [
+        "data/translational_stages_definitions.json",
+        "data/candidate_translational_profiles.json",
+        "data/translational_summary_metrics.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Tracks 20 lead candidates across 8 translational stages (0 clinical trials, 0 approved drugs)."
+    },
+    {
+      "id": "MOD-10",
+      "name": "Explainable AI (Balanced PU Learning)",
+      "data_sources": [
+        "data/xai_model_metadata.json",
+        "data/candidate_xai_explanations.json",
+        "data/xai_summary_metrics.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Computational predictions (ROC-AUC 0.7420, 95% CI 0.619-0.862) are hypotheses, not experimental validation."
+    },
+    {
+      "id": "MOD-11",
+      "name": "3D Molecular Docking Digital Twin",
+      "data_sources": [
+        "data/docking_case_studies.json",
+        "data/docking_workflow_metadata.json",
+        "data/structures/*.pdb"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Educational and case-study visualization of docking poses; not a substitute for wet-lab structural validation."
+    },
+    {
+      "id": "MOD-12",
+      "name": "Methods, Evidence & Reproducibility Center",
+      "data_sources": [
+        "data/reproducibility/version_manifest.json",
+        "data/reproducibility/data_dictionary.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Static archive; external database updates require re-running curation scripts."
+    },
+    {
+      "id": "MOD-13",
+      "name": "Peptide Sequence Intelligence & Biophysics Engine",
+      "data_sources": [
+        "data/atlas.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Computes MW, pI, net charge (pH 7.4/5.5), GRAVY, Eisenberg hydrophobic moment, Boman/aliphatic indices, cysteine scaffold classification, and 3-mer Jaccard similarity; computational estimates do not replace wet-lab MIC/HC50 assays."
+    },
+    {
+      "id": "MOD-14",
+      "name": "Venom Composition Analytics & Iraq/Kurdistan Fauna Spotlight",
+      "data_sources": [
+        "data/atlas.json",
+        "data/iraq_kurdistan_scorpions.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Profiles 16 Iraqi/Kurdistan/Middle East species (161 linked atlas peptides + 4 documented venomomics gaps). Sequence counts reflect database representation rather than quantitative venom proteomic abundance."
+    },
+    {
+      "id": "MOD-15",
+      "name": "Reproducible Research Workbench & Report Generator",
+      "data_sources": [
+        "data/atlas.json",
+        "data/iraq_kurdistan_scorpions.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Exports filtered cohorts as Markdown reports, CSV, FASTA, and JSON provenance bundles with real PubMed citations."
+    },
+    {
+      "id": "MOD-16",
+      "name": "Unified Scientific Discovery Center",
+      "data_sources": [
+        "data/atlas.json",
+        "data/species_taxonomy_registry.json",
+        "data/structure_registry.json",
+        "data/peptide_target_relationships.json",
+        "data/research_gaps.json",
+        "data/iraq_kurdistan_scorpions.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Connects all curated local entities across 10 links and explicitly flags missing links (NO_3D_STRUCTURE, NO_QUANTITATIVE_MIC, HC50_REQUIRED)."
+    },
+    {
+      "id": "MOD-17",
+      "name": "Peptide Chemical Modification Atlas & Theoretical LC-MS/MS m/z Explorer",
+      "data_sources": [
+        "data/atlas.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Theoretical monoisotopic/average ESI m/z calculations and mass-window lookup; raw experimental mzML spectra pending external PRIDE/MassIVE ingestion."
+    },
+    {
+      "id": "MOD-18",
+      "name": "Global Peptide Comparison & Alignment Laboratory",
+      "data_sources": [
+        "data/atlas.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "In-browser Needleman-Wunsch global pairwise alignment with physicochemical delta table."
+    },
+    {
+      "id": "MOD-19",
+      "name": "Scientific Discovery Radar & Uncertainty Engine",
+      "data_sources": [
+        "data/atlas.json",
+        "data/species_taxonomy_registry.json",
+        "data/structure_registry.json",
+        "data/iraq_kurdistan_scorpions.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Transparent dataset coverage calibration and automated untested NDBP hypothesis radar (explicitly labeled as computational hypotheses, not discoveries)."
+    },
+    {
+      "id": "MOD-20",
+      "name": "Open Scientific API, SHA-256 Versioning & External Omics Readiness Hub",
+      "data_sources": [
+        "data/v3_manifest.json",
+        "data/module_registry.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Static JSON/CSV/FASTA endpoints with SHA-256 checksums and explicit PENDING_EXTERNAL_DATA registry for uningested scRNA-seq, mzML, clinical antivenom, and MD datasets."
+    },
+    {
+      "id": "MOD-21",
+      "name": "Peptide Fragmentation Intelligence (CID/HCD b/y MS/MS Ions)",
+      "data_sources": [
+        "data/atlas.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Monoisotopic theoretical b/y singly and doubly charged fragment ladders with C-terminal amidation shift; raw mzML experimental spectra pending PRIDE/MassIVE ingestion."
+    },
+    {
+      "id": "MOD-22",
+      "name": "Protein Folding, CSαβ Motif & SVG Helical Wheel Studio",
+      "data_sources": [
+        "data/atlas.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Chou-Fasman propensities, canonical CSαβ cysteine motif scanner, trypsin/chymotrypsin cleavage detector, and 100-degree Schiffer-Edmundson SVG helical wheel."
+    },
+    {
+      "id": "MOD-23",
+      "name": "Universal Research Graph & Multi-Format Export (JSON-LD / GraphML)",
+      "data_sources": [
+        "data/atlas.json",
+        "data/species_taxonomy_registry.json",
+        "data/structure_registry.json",
+        "data/target_registry.json",
+        "data/research_gaps.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Dynamic layered SVG subgraph linking Family -> Species -> Peptides -> PubMed with Cytoscape-ready GraphML and Schema.org JSON-LD exports."
+    },
+    {
+      "id": "MOD-24",
+      "name": "Active Learning Experiment Prioritizer & Literature Surveillance Hub",
+      "data_sources": [
+        "data/candidate_xai_explanations.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Uncertainty sampling over PU-learning probabilities + pre-registered wet-lab assay JSON template + live PubMed/Europe PMC/OpenAlex/Crossref query builder (human review mandatory)."
+    },
+    {
+      "id": "MOD-25",
+      "name": "Global Scientific Data Exchange (Darwin Core / BioSchemas) & v4.0 Matrix",
+      "data_sources": [
+        "data/species_taxonomy_registry.json",
+        "data/v4_manifest.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "GBIF-compatible Darwin Core TSV export and transparent v4.0 verified implementation matrix."
+    },
+    {
+      "id": "MOD-26",
+      "name": "Evidence Conflict & Negative/Untested Results Audit Engine",
+      "data_sources": [
+        "downloads/antimicrobial_evidence.csv",
+        "data/atlas.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Displays multi-pathogen MIC variance, censored inactive thresholds (>150 uM), missing HC50/SI, and untested atlas background without fabricating consensus winners."
+    },
+    {
+      "id": "MOD-27",
+      "name": "Live Dataset Quality Guardian",
+      "data_sources": [
+        "data/atlas.json",
+        "data/species_taxonomy_registry.json",
+        "data/candidate_evidence_readiness.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Runs live client-side checks for duplicate IDs/sequences, ambiguous residues, species taxonomy cross-links, PMID/UniProt provenance, and exports JSON audit reports."
+    },
+    {
+      "id": "MOD-28",
+      "name": "Scientific AI Council & Evidence Auditor (SYSTEM B)",
+      "data_sources": [
+        "data/atlas.json",
+        "data/species_taxonomy_registry.json",
+        "data/structure_registry.json",
+        "downloads/antimicrobial_evidence.csv",
+        "data/research_gaps.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Deterministic 5-agent audit trace over verified local JSON/CSV datasets with automatic blocking of unsupported clinical, MIC, HC50, or structural claims."
+    },
+    {
+      "id": "MOD-29",
+      "name": "Hypothesis Validation Matrix & Reproducibility Audit Engine",
+      "data_sources": [
+        "data/atlas.json",
+        "data/v5_manifest.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Explicitly marks computationally prioritized short cationic NDBPs as UNVALIDATED_HYPOTHESIS and exposes live SHA-256 dataset checksums."
+    },
+    {
+      "id": "MOD-30",
+      "name": "Scientific Publication Studio (ZJPAS / Manuscript Generator)",
+      "data_sources": [
+        "data/atlas.json",
+        "data/iraq_kurdistan_scorpions.json",
+        "downloads/antimicrobial_evidence.csv",
+        "data/v5_manifest.json"
+      ],
+      "status": "READY",
+      "validation_status": "VERIFIED",
+      "known_limitations": "Generates reproducible Markdown manuscript drafts populated strictly with real computed counts, SHA-256 checksums, and dataset-extracted PMIDs/DOIs."
+    }
+  ],
+  "total_modules": 30
+}

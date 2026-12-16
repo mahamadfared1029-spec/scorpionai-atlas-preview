@@ -44,5 +44,7 @@
     "coordinate_fabrication_strictly_prohibited": true,
     "point_level_provenance_verified": true,
     "regional_centroids_distinctly_labeled": true
-  }
+  },
+  "species_with_atlas_peptides_verified": 105,
+  "species_count_audit_note": "data/atlas.json contains exactly 105 unique non-empty species names across 1,232 peptide records; data/species_taxonomy_registry.json contains 147 total documented scorpion species (including 42 additional species tracked for biogeographic and taxonomic completeness)."
 }

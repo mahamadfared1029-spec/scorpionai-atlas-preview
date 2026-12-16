@@ -1,0 +1,159 @@
+{
+  "viewports": [
+    {
+      "label": "Desktop FHD",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "topbarH": 52,
+      "passed": true
+    },
+    {
+      "label": "Desktop Wide",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "topbarH": 52,
+      "passed": true
+    },
+    {
+      "label": "Desktop Laptop",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "topbarH": 52,
+      "passed": true
+    },
+    {
+      "label": "Tablet Landscape",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "topbarH": 52,
+      "passed": true
+    },
+    {
+      "label": "Tablet Portrait",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "topbarH": 52,
+      "passed": true
+    },
+    {
+      "label": "Mobile Large",
+      "width": 430,
+      "height": 932,
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "topbarH": 52,
+      "passed": true
+    },
+    {
+      "label": "Mobile Standard",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "topbarH": 52,
+      "passed": true
+    },
+    {
+      "label": "Mobile Compact",
+      "width": 360,
+      "height": 800,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "topbarH": 52,
+      "passed": true
+    }
+  ],
+  "interactions": [
+    {
+      "name": "Workstation Shell Active & 15 Sidebar Groups",
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "name": "All 38 Sidebar Destinations Present",
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "name": "Master-Detail Paginated to 25 Rows (No 1,232-card dump)",
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "name": "Sidebar Collapse Toggle Works",
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "name": "Pagination Next/Prev Works",
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "name": "Row Selection Updates Detail Workspace",
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "name": "Master-Detail Filter & Sort Works",
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "name": "Diagnostics Popover Opens & Closes",
+      "passed": true,
+      "detail": "True"
+    },
+    {
+      "name": "Workspace Routing Switches Cleanly (MOD-28 & MOD-30)",
+      "passed": true,
+      "detail": "True"
+    }
+  ],
+  "multilingual": [
+    {
+      "lang": "ar",
+      "expected_dir": "rtl",
+      "observed": {
+        "lang": "ar",
+        "dir": "rtl",
+        "title": "مركز القيادة العلمية ومستكشف الببتيدات (Master–Detail)",
+        "seqDir": "ltr"
+      },
+      "passed": true
+    },
+    {
+      "lang": "en",
+      "expected_dir": "ltr",
+      "observed": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "Scientific Command Center & Peptide Master–Detail Workbench",
+        "seqDir": "ltr"
+      },
+      "passed": true
+    },
+    {
+      "lang": "ckb",
+      "expected_dir": "rtl",
+      "observed": {
+        "lang": "ckb",
+        "dir": "rtl",
+        "title": "ناوەندی فەرماندەیی زانستی و شیکاری پێپتیدەکان (Master–Detail)",
+        "seqDir": "ltr"
+      },
+      "passed": true
+    }
+  ],
+  "console_errors": []
+}

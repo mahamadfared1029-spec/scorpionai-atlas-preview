@@ -104,12 +104,27 @@ class VenomLabManager {
 
   async init() {
     this.canvas = document.getElementById('venomlab-canvas');
-    if (!this.canvas) return;
+    this.webglAvailable = false;
 
-    this.initThree();
+    // 1. Always load the structure registry and bind controls FIRST so peptide selection & metadata never hang
     this.bindControls();
     await this.loadRegistry();
-    this.renderLoop();
+
+    // 2. Initialize WebGL safely with graceful fallback if WebGL is unavailable on the device/browser
+    if (this.canvas) {
+      try {
+        this.initThree();
+        this.webglAvailable = true;
+        if (this.currentEntry) {
+          this.selectPeptide(this.currentEntry.candidate_id);
+        }
+        this.renderLoop();
+      } catch (err) {
+        console.warn('VenomLab 3D WebGL unavailable; running in metadata/sequence mode:', err);
+        this.webglAvailable = false;
+        this.showStatusError('عارض WebGL ثلاثي الأبعاد غير متاح في هذا المتصفح حالياً؛ يمكنك استعراض بيانات البنى والتسلسلات وتنزيل ملفات PDB بشكل طبيعي.');
+      }
+    }
   }
 
   initThree() {
@@ -336,6 +351,7 @@ class VenomLabManager {
   }
 
   updateCameraPosition() {
+    if (!this.camera) return;
     this.camera.position.set(this.cameraTarget.x, this.cameraTarget.y, this.cameraDistance);
     this.camera.lookAt(this.cameraTarget);
   }
@@ -1033,6 +1049,7 @@ class VenomLabManager {
   }
 
   renderLoop() {
+    if (!this.webglAvailable || !this.renderer || !this.scene || !this.camera) return;
     requestAnimationFrame(() => this.renderLoop());
 
     if (this.isSpinning && !this.reducedMotion && !this.isDragging) {

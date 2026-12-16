@@ -3,10 +3,13 @@
 <head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1">
- <title>ScorpionAI Peptide Atlas — SCORPION X v1.5</title>
+ <title>SCORPION X v5.0 — Scientific Research Workstation</title>
  <meta name="description" content="أطلس بحثي متكامل لببتيدات سموم العقارب يجمع بين دقة الأدلة التجريبية ونماذج التعلّم الإحصائي والشفافية المنهجية.">
- <link rel="icon" type="image/svg+xml" href="favicon.svg">
+   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; img-src 'self' data: blob: https://server.arcgisonline.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self';">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="atlas_v2.css">
+  <link rel="stylesheet" href="workstation_v5.css">
  <script src="i18n.js"></script>
  <link rel="stylesheet" href="scorpion-viewer/atlas-integration.css">
  <link rel="stylesheet" href="scorpion-viewer/intro.css?v=1">
@@ -45,12 +48,30 @@
    <a href="#xai" data-i18n="nav.xai">تفسير الذكاء الاصطناعي (MOD-10)</a>
     <a href="#docking-twin" id="nav-docking-twin" data-i18n="nav.docking_twin">التوأم الرقمي والإرساء (MOD-11)</a>
     <a href="#methods-center" id="nav-methods-center" data-i18n="nav.methods_center">مركز المنهجية والأدلة (MOD-12)</a>
+    <a href="#mod13-sequence-intel">ذكاء التسلسلات (MOD-13)</a>
+    <a href="#mod14-venom-iraq">سموم العراق وكردستان (MOD-14)</a>
+    <a href="#mod15-workbench">منضدة التقارير (MOD-15)</a>
+    <a href="#mod16-discovery-center">مركز الاكتشاف (MOD-16)</a>
+    <a href="#mod17-ptm-ms">التعديلات والكتلة m/z (MOD-17)</a>
+    <a href="#mod18-compare-lab">مختبر المحاذاة (MOD-18)</a>
+    <a href="#mod19-discovery-radar">رادار الاكتشاف (MOD-19)</a>
+    <a href="#mod20-open-api">API والإصدارات (MOD-20)</a>
+    <a href="#mod21-fragmentation">تجزئة MS/MS (MOD-21)</a>
+    <a href="#mod22-folding">الطي والعجلة الحلزونية (MOD-22)</a>
+    <a href="#mod23-universal-graph">الشبكة الكونية (MOD-23)</a>
+    <a href="#mod24-active-learning">التعلم النشط والمراقبة (MOD-24)</a>
+    <a href="#mod25-data-exchange">تبادل البيانات v5.0 · 30 وحدة مدققة (MOD-25)</a>
+    <a href="#mod26-conflicts-negatives">تضارب الأدلة والسلبية (MOD-26)</a>
+    <a href="#mod27-quality-guardian">حارس جودة البيانات (MOD-27)</a>
+    <a href="#mod28-ai-council">مجلس التدقيق العلمي (MOD-28)</a>
+    <a href="#mod29-validation-matrix">مصفوفة الفرضيات (MOD-29)</a>
+    <a href="#mod30-publication-studio">استوديو النشر العلمي (MOD-30)</a>
    <a href="#methods-evidence" data-i18n="nav.methods_evidence">الأدلة الـ32</a>
    <a href="#approach" data-i18n="nav.approach">المنهجية</a>
    <a href="#contact" data-i18n="nav.contact">تواصل</a>
  </nav>
  <div class="nav-actions">
-   <!-- SCORPION X Multilingual Selector (MOD-13) -->
+   <!-- SCORPION X Multilingual Selector (UI-i18n) -->
    <div class="lang-selector-container" id="lang-selector-container">
      <button id="lang-selector-btn" class="lang-selector-btn" aria-haspopup="true" aria-expanded="false" aria-label="Select Language / اختر اللغة / زمان هەڵبژێرە" title="Select Language / اختر اللغة / زمان هەڵبژێرە">
        <svg class="lang-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -87,6 +108,16 @@
  </div>
 </header>
 <main>
+  <!-- SCORPION X 2.0: GLOBAL UNIFIED INTELLIGENCE SEARCH -->
+  <section class="sx2-global-search-wrap" aria-label="البحث العلمي الشامل عبر الأطلس">
+    <div class="sx2-search-bar">
+      <span class="sx2-badge" style="margin:0;">GLOBAL SEARCH · v2.0</span>
+      <input id="sx2-global-input" type="search" placeholder="ابحث فوراً عبر 1,232 ببتيداً، 147 نوعاً، 11 هدفاً، 23 بنية 3D، أو الصق جزءاً من تسلسل أو PMID أو UniProt..." aria-label="البحث الشامل في الأطلس">
+      <button id="sx2-global-clear" type="button" class="sx2-btn">مسح</button>
+    </div>
+    <div id="sx2-global-results" class="sx2-search-results" style="display:none;" role="region" aria-live="polite"></div>
+  </section>
+
  <section class="hero" id="home" aria-labelledby="hero-title">
   <div class="hero-orbit" aria-hidden="true"></div>
   <div class="hero-copy">
@@ -302,10 +333,6 @@
               <span class="vl-meta-label">طبيعة النموذج والقص التحليلي:</span>
               <span id="vl-meta-construction" dir="ltr">—</span>
             </div>
-            <div class="vl-meta-item full">
-              <span class="vl-meta-label">طبيعة النموذج والقص التحليلي:</span>
-              <span id="vl-meta-construction" dir="ltr">—</span>
-            </div>
             <div class="vl-meta-item">
               <span class="vl-meta-label">تعديل الطرف الكربوكسيلي:</span>
               <span id="vl-meta-amidation">—</span>
@@ -424,7 +451,7 @@
   </section>
 
 
-  <!-- SECTION 02: MOD-13 METHODS & EVIDENCE CENTER -->
+  <!-- SECTION 02: MOD-04 EVIDENCE-GROUNDED RESEARCH ASSISTANT -->
   <!-- SECTION 04: MOD-04 EVIDENCE-GROUNDED SCIENTIFIC RESEARCH AGENT -->
   <section class="research-agent-section section-space" id="research-agent" aria-labelledby="agent-title">
     <div class="section-heading reveal">
@@ -432,7 +459,7 @@
         <p class="eyebrow"><span class="section-index">04 /</span> المساعد البحثي المعتمد على الأدلة (MOD-04)</p>
         <h2 id="agent-title" data-i18n="agent.title">المساعد العلمي: إجابات موثقة بالأدلة والتتبع التجريبي الحصري.<br><span>نظام استرجاع دقيق يجيب بشفافية إبستيمولوجية، دون اختلاق مراجع أو قياسات، ويوثق مستويات عدم اليقين.</span></h2>
       </div>
-      <p>محرك بحث واسترجاع علمي يعتمد كلياً على سجلات أطلس العقارب الـ1,232، ومصفوفة الأدلة الـ32، ومختبر البنى 3D، وشبكة المعرفة. يلتزم المساعد بمبدأ عدم التوليد العشوائي (Zero-Hallucination)، ويوثق تصنيف الأدلة (Class A تجريبي، Class B تنبؤي، Class C أدبيات)، مع الامتناع الصارم عن إعطاء نصائح علاجية أو ادعاءات غير مدعومة مخبرياً.</p>
+      <p>محرك بحث واسترجاع علمي يعتمد كلياً على سجلات أطلس العقارب الـ1,232، ومصفوفة الأدلة الـ32، ومختبر البنى 3D، وشبكة المعرفة. يلتزم المساعد بمبدأ عدم التوليد العشوائي (Evidence-Grounded)، ويوثق تصنيف الأدلة (Class A تجريبي، Class B تنبؤي، Class C أدبيات)، مع الامتناع الصارم عن إعطاء نصائح علاجية أو ادعاءات غير مدعومة مخبرياً.</p>
     </div>
 
     <!-- Epistemic Demarcation & Integrity Safeguard Banner -->
@@ -2157,6 +2184,332 @@
     </div>
   </section>
 
+
+  <!-- ==================== SCORPION X v2.0–v5.0 INTEGRATED SCIENTIFIC MODULES (MOD-13 TO MOD-30) ==================== -->
+
+  <!-- MOD-13: Peptide Sequence Biophysics & 3-mer Homology -->
+  <section class="sx2-section section-space" id="mod13-sequence-intel" aria-labelledby="mod13-title">
+    <div class="sx2-head">
+      <span class="sx2-badge">MOD-13 · SEQUENCE BIOPHYSICS &amp; 3-MER HOMOLOGY</span>
+      <h2 id="mod13-title">ذكاء التسلسلات الببتيدية والفيزياء الحيوية</h2>
+      <p class="sx2-sub">حسابات فيزيائية حيوية فورية (الشحنة الصافية، GRAVY، الكتلة النظرية، جسور السيستين، وتشابه 3-mer) مع فصل تام بين الحسابات النظرية والقياسات المخبرية.</p>
+    </div>
+    <div class="sx2-card">
+      <div class="sx2-controls" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
+        <select id="sx2-seq-select" class="sx2-input" aria-label="اختر ببتيداً من الأطلس" style="min-width:260px;"></select>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.86rem;"><input id="sx2-seq-amidated" type="checkbox"> أَمَدة الطرف C (C-terminal Amidated)</label>
+        <button id="sx2-seq-analyze-btn" type="button" class="sx2-btn sx2-btn-primary">تحليل التسلسل</button>
+        <button id="sx2-seq-export-json" type="button" class="sx2-btn">تصدير JSON</button>
+        <button id="sx2-seq-export-fasta" type="button" class="sx2-btn">تصدير FASTA</button>
+      </div>
+      <textarea id="sx2-seq-input" class="sx2-input" rows="2" dir="ltr" placeholder="أدخل أو الصق تسلسل الأحماض الأمينية (مثال: FFSLIPSLVGGLISAFK)..." style="width:100%;font-family:monospace;"></textarea>
+      <div id="sx2-seq-output" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <!-- MOD-14: Venom Composition Analytics & Iraq/Kurdistan Fauna -->
+  <section class="sx2-section section-space" id="mod14-venom-iraq" aria-labelledby="mod14-title">
+    <div class="sx2-head">
+      <span class="sx2-badge">MOD-14 · VENOM COMPOSITION &amp; IRAQ / KURDISTAN FAUNA</span>
+      <h2 id="mod14-title">تحليلات تركيب السموم وبؤرة عقارب العراق وكردستان وزاكروس</h2>
+      <p class="sx2-sub">توزيع الهياكل الجزيئية عبر 1,232 ببتيداً، مع تسليط الضوء على 16 نوعاً إقليمياً (161 ببتيداً موثقاً و4 فجوات بحثية موثقة بصفر ببتيدات).</p>
+    </div>
+    <div id="sx2-venom-composition" class="sx2-card" style="margin-bottom:16px;"></div>
+    <div id="sx2-iraq-grid" class="sx2-grid"></div>
+  </section>
+
+  <!-- MOD-15: Reproducible Research Workbench -->
+  <section class="sx2-section section-space" id="mod15-workbench" aria-labelledby="mod15-title">
+    <div class="sx2-head">
+      <span class="sx2-badge">MOD-15 · REPRODUCIBLE COHORT WORKBENCH</span>
+      <h2 id="mod15-title">منضدة الأبحاث القابلة لإعادة الإنتاج وتصدير التقارير</h2>
+      <p class="sx2-sub">بناء عينات بحثية مضبوطة (Cohorts) وتصديرها بصيغ Markdown وCSV وFASTA وJSON مع جميع المراجع الحقيقية.</p>
+    </div>
+    <div class="sx2-card">
+      <div class="sx2-controls" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
+        <select id="sx2-wb-family" class="sx2-input" aria-label="العائلة"></select>
+        <select id="sx2-wb-scaffold" class="sx2-input" aria-label="الهيكل الببتيدي">
+          <option value="ALL">جميع الهياكل (All Scaffolds)</option>
+          <option value="NDBP">خطية بلا جسور (NDBP / 0 Cys)</option>
+          <option value="DBP_3SS">3 جسور كبريتية (6 Cys)</option>
+          <option value="DBP_4SS">4 جسور كبريتية (8 Cys)</option>
+          <option value="DBP_OTHER">هياكل كبريتية أخرى</option>
+        </select>
+        <select id="sx2-wb-evidence" class="sx2-input" aria-label="مستوى الدليل">
+          <option value="ALL">كل السجلات (All Records)</option>
+          <option value="MIC_ONLY">بأدلة MIC مقاسة فقط</option>
+          <option value="NATURAL">ببتيدات طبيعية فقط (Natural)</option>
+        </select>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.86rem;"><input id="sx2-wb-iraq-only" type="checkbox"> أنواع العراق وكردستان فقط</label>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.86rem;">أقصى طول (aa): <input id="sx2-wb-maxlen" type="number" value="150" min="5" max="300" class="sx2-input" style="width:82px;"></label>
+      </div>
+      <div id="sx2-wb-summary" class="sx2-kpi-grid" style="margin-bottom:12px;"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <button id="sx2-wb-export-md" type="button" class="sx2-btn sx2-btn-primary">تصدير تقرير Markdown</button>
+        <button id="sx2-wb-export-csv" type="button" class="sx2-btn">تصدير CSV</button>
+        <button id="sx2-wb-export-fasta" type="button" class="sx2-btn">تصدير FASTA</button>
+        <button id="sx2-wb-export-json" type="button" class="sx2-btn">تصدير JSON</button>
+      </div>
+      <div class="sx2-table-wrap"><table class="sx2-table"><thead><tr><th>المعرف</th><th>الببتيد</th><th>النوع</th><th>الطول</th><th>الهيكل</th><th>MIC (&mu;M)</th><th>PMID</th></tr></thead><tbody id="sx2-wb-tbody"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- MOD-16: Unified 10-Link Scientific Discovery Center -->
+  <section class="sx2-section section-space" id="mod16-discovery-center" aria-labelledby="mod16-title">
+    <div class="sx2-head">
+      <span class="sx2-badge">MOD-16 · UNIFIED 10-LINK DISCOVERY CENTER</span>
+      <h2 id="mod16-title">مركز الاكتشاف العلمي الموحد (10 روابط متكاملة)</h2>
+      <p class="sx2-sub">ملف استكشافي موحد يربط الببتيد بالنوع والتصنيف والجغرافيا والبنية والأهداف والمراجع والفجوات.</p>
+    </div>
+    <div class="sx2-card">
+      <select id="sx3-dc-select" class="sx2-input" aria-label="اختر ببتيداً للعرض الموحد" style="width:100%;max-width:480px;margin-bottom:12px;"></select>
+      <div id="sx3-dc-profile"></div>
+    </div>
+  </section>
+
+  <!-- MOD-17: PTM Atlas & Theoretical ESI m/z Calculator -->
+  <section class="sx2-section section-space" id="mod17-ptm-ms" aria-labelledby="mod17-title">
+    <div class="sx2-head">
+      <span class="sx2-badge">MOD-17 · PTM ATLAS &amp; ESI m/z EXPLORER</span>
+      <h2 id="mod17-title">أطلس التعديلات ما بعد الترجمة وحاسبة مطيافية الكتلة النظرية</h2>
+      <p class="sx2-sub">توزيع الأَمَدة وببتيدات الإشارة وجسور S–S عبر الأطلس، مع حساب أيونات ESI النظرية والبحث العكسي بالكتلة (±2.0 Da).</p>
+    </div>
+    <div id="sx3-ptm-stats" class="sx2-kpi-grid" style="margin-bottom:14px;"></div>
+    <div class="sx2-card" style="margin-bottom:14px;">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;">
+        <input id="sx3-ms-seq" type="text" class="sx2-input" dir="ltr" value="FFSLIPSLVGGLISAFK" style="min-width:260px;font-family:monospace;" aria-label="تسلسل مطيافية الكتلة">
+        <label style="font-size:0.84rem;"><input id="sx3-ms-amid" type="checkbox" checked> C-term Amidated (-0.984 Da)</label>
+        <label style="font-size:0.84rem;"><input id="sx3-ms-pyro" type="checkbox"> N-term Pyro-Glu (-17.027 Da)</label>
+        <label style="font-size:0.84rem;"><input id="sx3-ms-ox" type="checkbox"> Met Oxidation (+15.995 Da)</label>
+        <button id="sx3-ms-calc-btn" type="button" class="sx2-btn sx2-btn-primary">حساب m/z النظري</button>
+      </div>
+      <div id="sx3-ms-output"></div>
+    </div>
+    <div class="sx2-card">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;">
+        <input id="sx3-ms-lookup-val" type="number" step="0.01" class="sx2-input" placeholder="أدخل قيمة m/z مرصودة (مثال: 898.5)" style="width:240px;" aria-label="قيمة m/z للبحث">
+        <select id="sx3-ms-lookup-z" class="sx2-input" aria-label="حالة الشحنة"><option value="1">z = +1</option><option value="2" selected>z = +2</option><option value="3">z = +3</option></select>
+        <button id="sx3-ms-lookup-btn" type="button" class="sx2-btn">بحث عكسي (±2.0 Da)</button>
+      </div>
+      <div id="sx3-ms-lookup-out"></div>
+    </div>
+  </section>
+
+  <!-- MOD-18: Global Peptide Comparison & Needleman-Wunsch Alignment Lab -->
+  <section class="sx2-section section-space" id="mod18-compare-lab" aria-labelledby="mod18-title">
+    <div class="sx2-head">
+      <span class="sx2-badge">MOD-18 · NEEDLEMAN–WUNSCH PAIRWISE ALIGNMENT LAB</span>
+      <h2 id="mod18-title">مختبر مقارنة الببتيدات والمحاذاة الشاملة</h2>
+      <p class="sx2-sub">محاذاة ثنائية دقيقة بخوارزمية Needleman–Wunsch ومقارنة الخصائص الفيزيائية الحيوية والاختلافات الموضعية.</p>
+    </div>
+    <div class="sx2-card">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
+        <select id="sx3-cmp-a" class="sx2-input" aria-label="الببتيد الأول"></select>
+        <select id="sx3-cmp-b" class="sx2-input" aria-label="الببتيد الثاني"></select>
+        <button id="sx3-cmp-run" type="button" class="sx2-btn sx2-btn-primary">تشغيل المحاذاة</button>
+      </div>
+      <div id="sx3-cmp-out"></div>
+    </div>
+  </section>
+
+  <!-- MOD-19: Discovery Radar & Uncertainty Engine -->
+  <section class="sx2-section section-space" id="mod19-discovery-radar" aria-labelledby="mod19-title">
+    <div class="sx2-head">
+      <span class="sx2-badge">MOD-19 · DISCOVERY RADAR &amp; UNCERTAINTY ENGINE</span>
+      <h2 id="mod19-title">رادار الاكتشاف ومحرك عدم اليقين العلمي</h2>
+      <p class="sx2-sub">قياس شفاف لمعدلات التغطية التجريبية والبيانية مقابل الفجوات المفتوحة والفرضيات غير المختبرة.</p>
+    </div>
+    <div class="sx2-card" style="margin-bottom:14px;"><div id="sx3-uncertainty-bars"></div></div>
+    <div class="sx2-card"><div id="sx3-radar-hypotheses"></div></div>
+  </section>
+
+  <!-- MOD-20: Open Scientific API, SHA-256 Versioning & Data Governance -->
+  <section class="sx2-section section-space" id="mod20-open-api" aria-labelledby="mod20-title">
+    <div class="sx2-head">
+      <span class="sx2-badge">MOD-20 · OPEN SCIENTIFIC API &amp; VERSIONING HUB</span>
+      <h2 id="mod20-title">واجهة البيانات العلمية المفتوحة وحوكمة الإصدارات</h2>
+      <p class="sx2-sub">نقاط وصول JSON المباشرة، بصمات التحقق SHA-256، وجدول الجاهزية الصادق لمصادر البيانات المستقبلية.</p>
+    </div>
+    <div class="sx2-card" style="margin-bottom:14px;"><div id="sx3-api-endpoints"></div></div>
+    <div class="sx2-card" style="margin-bottom:14px;"><div id="sx3-version-checksums"></div></div>
+    <div class="sx2-card"><div id="sx3-omics-readiness"></div></div>
+  </section>
+
+  <!-- MOD-21: Peptide Fragmentation Intelligence (CID/HCD b/y MS/MS Ions) -->
+  <section class="sx2-section section-space" id="mod21-fragmentation" aria-labelledby="mod21-title">
+    <div class="sx2-head">
+      <span class="sx2-badge">MOD-21 · CID/HCD MS/MS FRAGMENTATION ENGINE</span>
+      <h2 id="mod21-title">ذكاء التجزئة الطيفية للببتيدات (أيونات b و y النظرية)</h2>
+      <p class="sx2-sub">حساب سلسلة أيونات التجزئة النظرية b⁺ و y⁺ لطيف MS/MS مع تصدير مباشر إلى CSV.</p>
+    </div>
+    <div class="sx2-card">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
+        <input id="sx4-frag-seq" type="text" class="sx2-input" dir="ltr" value="FFSLIPSLVGGLISAFK" style="min-width:260px;font-family:monospace;" aria-label="تسلسل التجزئة الطيفية">
+        <label style="font-size:0.85rem;"><input id="sx4-frag-amid" type="checkbox" checked> C-terminal Amidated</label>
+        <button id="sx4-frag-run" type="button" class="sx2-btn sx2-btn-primary">حساب أيونات b/y</button>
+        <button id="sx4-frag-csv" type="button" class="sx2-btn">تصدير CSV</button>
+      </div>
+      <div id="sx4-frag-out"></div>
+    </div>
+  </section>
+
+  <!-- MOD-22: Protein Folding, CSαβ Motif & SVG Helical Wheel -->
+  <section class="sx2-section section-space" id="mod22-folding" aria-labelledby="mod22-title">
+    <div class="sx2-head">
+      <span class="sx2-badge">MOD-22 · CHOU–FASMAN FOLDING &amp; 100° HELICAL WHEEL</span>
+      <h2 id="mod22-title">استوديو الطي البروتيني وزخرفة CSαβ والعجلة الحلزونية</h2>
+      <p class="sx2-sub">تقدير ميول البنية الثانوية (Chou–Fasman)، كشف نمط CSαβ، مواقع قص الإنزيمات، ورسم عجلة حلزونية SVG بزاوية 100°.</p>
+    </div>
+    <div class="sx2-card">
+      <select id="sx4-fold-select" class="sx2-input" aria-label="اختر ببتيداً لتحليل الطي" style="width:100%;max-width:480px;margin-bottom:12px;"></select>
+      <div id="sx4-fold-out"></div>
+    </div>
+  </section>
+
+  <!-- MOD-23: Universal Research Graph (SVG + JSON-LD + GraphML) -->
+  <section class="sx2-section section-space" id="mod23-universal-graph" aria-labelledby="mod23-title">
+    <div class="sx2-head">
+      <span class="sx2-badge">MOD-23 · UNIVERSAL RESEARCH GRAPH</span>
+      <h2 id="mod23-title">الشبكة البحثية الكونية (SVG + BioSchemas JSON-LD + GraphML)</h2>
+      <p class="sx2-sub">رسم شبكي تفاعلي يربط العائلة بالنوع والببتيدات والمراجع مع تصدير فوري إلى Cytoscape GraphML وSchema.org JSON-LD.</p>
+    </div>
+    <div class="sx2-card">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
+        <select id="sx4-ug-species" class="sx2-input" aria-label="اختر نوعاً للشبكة الكونية" style="min-width:260px;"></select>
+        <button id="sx4-ug-jsonld" type="button" class="sx2-btn">تصدير BioSchemas JSON-LD</button>
+        <button id="sx4-ug-graphml" type="button" class="sx2-btn">تصدير Cytoscape GraphML</button>
+      </div>
+      <div id="sx4-ug-svg"></div>
+    </div>
+  </section>
+
+  <!-- MOD-24: Active Learning Prioritizer & Literature Surveillance Hub -->
+  <section class="sx2-section section-space" id="mod24-active-learning" aria-labelledby="mod24-title">
+    <div class="sx2-head">
+      <span class="sx2-badge">MOD-24 · ACTIVE LEARNING &amp; LITERATURE SURVEILLANCE</span>
+      <h2 id="mod24-title">أولويات التعلم النشط ومراقبة الأدبيات العلمية</h2>
+      <p class="sx2-sub">ترتيب المرشحين حسب عدم اليقين المعرفي مع قالب تسجيل مسبق للتجارب المخبرية وباني استعلامات PubMed وEurope PMC وOpenAlex وCrossref.</p>
+    </div>
+    <div class="sx2-card" style="margin-bottom:14px;">
+      <div style="margin-bottom:10px;"><button id="sx4-assay-template-btn" type="button" class="sx2-btn sx2-btn-primary">تحميل قالب التسجيل المسبق للتجربة المخبرية (JSON)</button></div>
+      <div id="sx4-al-table"></div>
+    </div>
+    <div class="sx2-card">
+      <input id="sx4-surv-query" type="search" class="sx2-input" value="scorpion venom antimicrobial peptide" style="width:100%;max-width:460px;margin-bottom:10px;" aria-label="استعلام مراقبة الأدبيات">
+      <div id="sx4-surv-links"></div>
+    </div>
+  </section>
+
+  <!-- MOD-25: Global Scientific Data Exchange (Darwin Core / v4.0 Matrix) -->
+  <section class="sx2-section section-space" id="mod25-data-exchange" aria-labelledby="mod25-title">
+    <div class="sx2-head">
+      <span class="sx2-badge">MOD-25 · GLOBAL DATA EXCHANGE (DARWIN CORE / GBIF)</span>
+      <h2 id="mod25-title">تبادل البيانات العلمية العالمية ومصفوفة التحقق</h2>
+      <p class="sx2-sub">تصدير سجل الأنواع بصيغة Darwin Core TSV المتوافقة مع GBIF مع مصفوفة الشفافية الكاملة.</p>
+    </div>
+    <div class="sx2-card">
+      <div style="margin-bottom:12px;"><button id="sx4-export-dwc" type="button" class="sx2-btn sx2-btn-primary">تصدير سجل الأنواع Darwin Core (TSV)</button></div>
+      <div id="sx4-v4-matrix"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SCORPION X v5.0 — THE SCIENTIFIC DISCOVERY ECOSYSTEM (MOD-26 TO MOD-30) ==================== -->
+
+  <!-- MOD-26: Evidence Conflict & Negative/Untested Results Audit Engine -->
+  <section class="sx2-section section-space" id="mod26-conflicts-negatives" aria-labelledby="mod26-title">
+    <div class="sx2-head">
+      <span class="sx2-badge">MOD-26 · V5.0 CONFLICT &amp; NEGATIVE RESULTS AUDIT</span>
+      <h2 id="mod26-title">مدقق تضارب الأدلة والنتائج السلبية وغير المختبرة</h2>
+      <p class="sx2-sub">عرض شفاف لتباين قيم MIC عبر السلالات البكتيرية وحفظ القياسات السلبية أو المرتفعة (&ge;100 &mu;M) وغياب HC50 دون إخفاء أو ترجيح مصطنع.</p>
+    </div>
+    <div id="sx5-m26-kpis" class="sx2-kpi-grid" style="margin-bottom:14px;"></div>
+    <div class="sx2-card" style="margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <strong>تحليل التباين عبر الاختبارات المقاسة (Multi-Pathogen MIC Variance)</strong>
+        <button id="sx5-m26-export" type="button" class="sx2-btn">تصدير تدقيق التضارب والسلبية (JSON)</button>
+      </div>
+      <div id="sx5-m26-conflicts"></div>
+    </div>
+    <div class="sx2-card">
+      <strong style="display:block;margin-bottom:10px;">سجل النتائج السلبية / النشاط الضعيف المحفوظة علمياً (Preserved Negative &amp; High-MIC Results)</strong>
+      <div id="sx5-m26-negatives"></div>
+    </div>
+  </section>
+
+  <!-- MOD-27: Live Dataset Quality Guardian -->
+  <section class="sx2-section section-space" id="mod27-quality-guardian" aria-labelledby="mod27-title">
+    <div class="sx2-head">
+      <span class="sx2-badge">MOD-27 · V5.0 LIVE DATASET QUALITY GUARDIAN</span>
+      <h2 id="mod27-title">حارس جودة البيانات الحي (Live Integrity Guardian)</h2>
+      <p class="sx2-sub">فحص تلقائي مباشر داخل المتصفح لاكتشاف التكرارات والأحماض الغامضة وتطابق الأنواع وتغطية PMID وUniProt وصدق مؤشر الانتقائية SI.</p>
+    </div>
+    <div class="sx2-card">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <button id="sx5-m27-run" type="button" class="sx2-btn sx2-btn-primary">إعادة فحص الجودة الحي</button>
+        <button id="sx5-m27-export" type="button" class="sx2-btn">تصدير تقرير الجودة (JSON)</button>
+      </div>
+      <div id="sx5-m27-report"></div>
+    </div>
+  </section>
+
+  <!-- MOD-28: Scientific AI Council & Evidence Auditor (SYSTEM B) -->
+  <section class="sx2-section section-space" id="mod28-ai-council" aria-labelledby="mod28-title">
+    <div class="sx2-head">
+      <span class="sx2-badge">MOD-28 · V5.0 SCIENTIFIC AI COUNCIL &amp; EVIDENCE AUDITOR</span>
+      <h2 id="mod28-title">مجلس التدقيق العلمي متعدد الوكلاء (Deterministic AI Council)</h2>
+      <p class="sx2-sub">خمسة وكلاء تدقيق حتميون يفحصون التصنيف والفيزياء الحيوية والبنية والأهداف والمراجع لكل ببتيد، ويحجبون تلقائياً أي ادعاء غير مدعوم بدليل تجريبي.</p>
+    </div>
+    <div class="sx2-card">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
+        <input id="sx5-m28-filter" type="search" class="sx2-input" placeholder="تصفية الببتيدات بالاسم أو المعرف أو النوع..." style="min-width:230px;" aria-label="تصفية ببتيدات مجلس التدقيق">
+        <select id="sx5-m28-select" class="sx2-input" style="min-width:280px;" aria-label="اختيار ببتيد لتدقيق المجلس"></select>
+        <button id="sx5-m28-run" type="button" class="sx2-btn sx2-btn-primary">تشغيل جلسة المجلس</button>
+        <button id="sx5-m28-export" type="button" class="sx2-btn">تصدير محضر المجلس (JSON)</button>
+      </div>
+      <div id="sx5-m28-output"></div>
+    </div>
+  </section>
+
+  <!-- MOD-29: Hypothesis Validation Matrix & Reproducibility Audit Engine -->
+  <section class="sx2-section section-space" id="mod29-validation-matrix" aria-labelledby="mod29-title">
+    <div class="sx2-head">
+      <span class="sx2-badge">MOD-29 · V5.0 HYPOTHESIS MATRIX &amp; REPRODUCIBILITY AUDIT</span>
+      <h2 id="mod29-title">مصفوفة التحقق من الفرضيات ومحرك إعادة الإنتاج</h2>
+      <p class="sx2-sub">فصل صارم للفرضيات الحسابية (UNVALIDATED_HYPOTHESIS) مع تحديد التجارب المخبرية المطلوبة، وبصمات SHA-256 الحية لجميع ملفات البيانات.</p>
+    </div>
+    <div class="sx2-card" style="margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <strong>مصفوفة الفرضيات الحسابية ذات الأولوية للتحقق المخبري (Unvalidated Hypotheses)</strong>
+        <button id="sx5-m29-export" type="button" class="sx2-btn sx2-btn-primary">تصدير حزمة الفرضيات والبصمات (JSON)</button>
+      </div>
+      <div id="sx5-m29-matrix"></div>
+    </div>
+    <div class="sx2-card">
+      <strong style="display:block;margin-bottom:10px;">بصمات التحقق التشفيرية SHA-256 لإصدار SCORPION X v5.0</strong>
+      <div id="sx5-m29-repro"></div>
+    </div>
+  </section>
+
+  <!-- MOD-30: Scientific Publication Studio -->
+  <section class="sx2-section section-space" id="mod30-publication-studio" aria-labelledby="mod30-title">
+    <div class="sx2-head">
+      <span class="sx2-badge">MOD-30 · V5.0 SCIENTIFIC PUBLICATION STUDIO</span>
+      <h2 id="mod30-title">استوديو النشر العلمي وتوليد المسودات البحثية</h2>
+      <p class="sx2-sub">توليد مسودات ورقات علمية قابلة للتحرير بصيغة Markdown (مناسبة لمجلات مثل ZJPAS) بأرقام محسوبة حقيقية ومراجع PMID/DOI مستخرجة حرفياً من الأطلس.</p>
+    </div>
+    <div class="sx2-card">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
+        <select id="sx5-m30-mode" class="sx2-input" aria-label="نوع المسودة العلمية">
+          <option value="iraq_gap">ورقة فجوات سموم عقارب العراق وكردستان وزاكروس (ZJPAS Ready)</option>
+          <option value="full_atlas">ورقة النظرة الشاملة لمنصة SCORPION X v5.0</option>
+        </select>
+        <button id="sx5-m30-generate" type="button" class="sx2-btn sx2-btn-primary">تحديث المسودة</button>
+        <button id="sx5-m30-download" type="button" class="sx2-btn">تحميل ملف Markdown (.md)</button>
+      </div>
+      <pre id="sx5-m30-preview" dir="ltr" style="background:rgba(15,23,42,0.8);border:1px solid rgba(148,163,184,0.22);border-radius:10px;padding:14px;max-height:420px;overflow:auto;white-space:pre-wrap;font-size:0.82rem;color:#e2e8f0;"></pre>
+    </div>
+  </section>
+
   <!-- SECTION 08: OPEN DATA DOWNLOADS -->
  <section class="downloads section-space reveal" id="downloads">
    <div>
@@ -2213,7 +2566,7 @@
 <footer>
   <a class="footer-wordmark" dir="ltr" href="#home">SCORPION<span>AI</span><sup>ATLAS</sup></a>
   <div>
-    <p>أطلس بحثي مستقل · SCORPION X Sprint 02 · البيانات v1.5</p>
+    <p>أطلس بحثي مستقل · SCORPION X Sprint 02 · البيانات v5.0 · 30 وحدة مدققة</p>
     <p>للاستكشاف العلمي. الفعالية والسلامة تتطلبان تحققاً تجريبياً حيوياً.</p>
   </div>
   <a href="#home">العودة للأعلى ↑</a>
@@ -2228,7 +2581,7 @@
   <div id="detail-content"></div>
 </dialog>
 
-<!-- MOD-13: Deep Evidence Audit Dialog -->
+<!-- MOD-12: Deep Evidence Audit Dialog -->
 <dialog id="evidence-dialog" aria-labelledby="ev-detail-title">
   <div class="dialog-top">
     <span class="eyebrow">تدقيق الدليل التجريبي المنشور ومطابقة الحساب</span>
@@ -2238,11 +2591,17 @@
 </dialog>
 
 <script type="module" src="scorpion-viewer/intro.js?v=1"></script>
-<script src="app.js" defer></script>
+<script src="stats_engine.js" defer></script>
+  <script src="app.js" defer></script>
 <script type="module" src="scorpion-viewer/atlas-anatomy.js"></script>
 <script type="module" src="venomlab.js"></script>
 <script type="module" src="agent.js"></script>
 <script type="module" src="docking_twin.js"></script>
 <script type="module" src="reproducibility_center.js"></script>
+<script src="atlas_v2_expansion.js" defer></script>
+<script src="atlas_v3_discovery.js" defer></script>
+<script src="atlas_v4_ecosystem.js" defer></script>
+<script src="atlas_v5_council.js" defer></script>
+<script src="workstation_v5.js" defer></script>
 </body>
 </html>

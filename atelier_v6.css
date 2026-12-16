@@ -633,3 +633,47 @@ body.at-mode > main > section.ws-view-active {
   font-size: clamp(0.98rem, 1.8vw, 1.35rem) !important;
   margin: 0 0 8px !important;
 }
+
+/* === MOBILE RESPONSIVE POLISH === */
+body.at-mode select,
+body.at-mode .sx2-input,
+body.at-mode .ws-input,
+body.at-mode .ws-select {
+  background: var(--at-surface-2);
+  color: var(--at-ink);
+  border-color: var(--at-border-strong);
+  max-width: 100%;
+}
+body.at-mode[data-act="3"] select,
+body.at-mode[data-act="3"] .sx2-input,
+body.at-mode[data-act="3"] .ws-input,
+body.at-mode[data-act="3"] .ws-select {
+  background: #FFFFFF;
+  color: #161418;
+  border-color: rgba(22, 20, 24, 0.22);
+}
+@media (max-width: 760px) {
+  body.at-mode { padding-bottom: 96px !important; }
+  #atelier-header { height: auto !important; flex-wrap: wrap; padding: 10px 14px !important; gap: 8px !important; }
+  .at-brand-lockup { flex: 1 1 auto; }
+  .at-brand-title { font-size: 1.18rem; }
+  .at-header-actions { flex: 0 0 auto; }
+  .at-header-search { order: 3; flex: 1 0 100% !important; max-width: 100% !important; height: 38px; }
+  #atelier-stage { min-height: auto !important; padding: 16px 14px 12px !important; }
+  .at-act-title { font-size: clamp(1.55rem, 6.8vw, 2.2rem) !important; line-height: 1.08; }
+  .at-act-desc { font-size: 0.82rem; margin-top: 6px; }
+  .at-subnav { flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; padding: 4px 2px 8px; scrollbar-width: none; }
+  .at-subnav::-webkit-scrollbar { display: none; }
+  .at-subnav-btn { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; padding: 7px 13px; font-size: 0.76rem; }
+  body.at-mode > main { padding: 14px 12px 32px !important; }
+  body.at-mode > main select,
+  body.at-mode > main input,
+  body.at-mode > main textarea,
+  body.at-mode > main .sx2-input { min-width: 0 !important; width: 100% !important; max-width: 100% !important; }
+  body.at-mode > main .sx2-card { padding: 12px !important; }
+  #atelier-dock-wrap { bottom: max(10px, env(safe-area-inset-bottom)); width: calc(100vw - 16px); }
+  #atelier-dock { padding: 6px 5px; gap: 4px; border-radius: 18px; }
+  .at-dock-tab { padding: 7px 3px; border-radius: 12px; }
+  .at-dock-num { font-size: 0.6rem; }
+  .at-dock-label { font-size: 0.64rem; }
+}

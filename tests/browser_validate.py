@@ -129,7 +129,6 @@ def main():
         r"C:\Program Files\Google\Chrome\Application\chrome.exe",
         r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
         r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
     ]
     chrome_bin = next((p for p in chrome_candidates if os.path.exists(p)), "chromium")
     proc = subprocess.Popen(

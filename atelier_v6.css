@@ -1,0 +1,635 @@
+/* ==========================================================================
+   SCORPION X 5.0 — ATELIER CINEMATIC 3D EDITION (AWWWARDS-GRADE FRONTEND)
+   4 Bespoke Color-Coded Acts · Night & Burgundy 3D Intro · ARC Light-Beam Dock
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* Default: ACT I — Black + Crimson Red + Off-White */
+  --at-bg: #08080A;
+  --at-surface: #111115;
+  --at-surface-2: #18181E;
+  --at-ink: #F5F2EB;           /* Off-White */
+  --at-ink-muted: #B8B2A6;
+  --at-accent: #DC143C;        /* Crimson Red */
+  --at-accent-2: #F5F2EB;      /* Off-White highlight */
+  --at-accent-glow: rgba(220, 20, 60, 0.38);
+  --at-border: rgba(245, 242, 235, 0.14);
+  --at-border-strong: rgba(220, 20, 60, 0.45);
+  --at-font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --at-font-sans: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --at-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ACT I: BLACK + CRIMSON RED + OFF WHITE */
+body.at-mode[data-act="1"] {
+  --at-bg: #08080A;
+  --at-surface: #121115;
+  --at-surface-2: #1A171C;
+  --at-ink: #F5F2EB;
+  --at-ink-muted: #B9B2A7;
+  --at-accent: #DC143C;
+  --at-accent-2: #FF4D6D;
+  --at-accent-glow: rgba(220, 20, 60, 0.42);
+  --at-border: rgba(245, 242, 235, 0.13);
+  --at-border-strong: rgba(220, 20, 60, 0.5);
+}
+
+/* ACT II: BURGUNDY WINE + SOFT CREAM + DEEP BLACK + CORNFLOWER */
+body.at-mode[data-act="2"] {
+  --at-bg: #0B080A;            /* Deep Black */
+  --at-surface: #260A13;       /* Burgundy Wine Dark */
+  --at-surface-2: #3A0F1D;     /* Burgundy Wine */
+  --at-ink: #F6EFE2;           /* Soft Cream */
+  --at-ink-muted: #D5C7B6;
+  --at-accent: #6495ED;        /* Cornflower */
+  --at-accent-2: #8E1B3A;      /* Rich Burgundy */
+  --at-accent-glow: rgba(100, 149, 237, 0.42);
+  --at-border: rgba(246, 239, 226, 0.16);
+  --at-border-strong: rgba(100, 149, 237, 0.52);
+}
+
+/* ACT III: WHITE + ORANGE + SCARLET BIKINI (Crisp Editorial Light Mode) */
+body.at-mode[data-act="3"] {
+  --at-bg: #FAFAF8;            /* Crisp Editorial White */
+  --at-surface: #FFFFFF;
+  --at-surface-2: #F3EFE9;
+  --at-ink: #161418;
+  --at-ink-muted: #56505A;
+  --at-accent: #F26419;        /* Vibrant Orange */
+  --at-accent-2: #E61C4D;      /* Scarlet Bikini */
+  --at-accent-glow: rgba(242, 100, 25, 0.34);
+  --at-border: rgba(22, 20, 24, 0.12);
+  --at-border-strong: rgba(230, 28, 77, 0.45);
+}
+
+/* ACT IV: GOLDEN VELVET + CARAMEL LUXE + COCOA ROYAL + MIDNIGHT TRUFFLE */
+body.at-mode[data-act="4"] {
+  --at-bg: #120C0A;            /* Midnight Truffle */
+  --at-surface: #221611;       /* Cocoa Royal Dark */
+  --at-surface-2: #311F17;     /* Cocoa Royal */
+  --at-ink: #F7EAD9;
+  --at-ink-muted: #CBB39B;
+  --at-accent: #E5B96B;        /* Golden Velvet */
+  --at-accent-2: #C68642;      /* Caramel Luxe */
+  --at-accent-glow: rgba(229, 185, 107, 0.42);
+  --at-border: rgba(229, 185, 107, 0.18);
+  --at-border-strong: rgba(198, 134, 66, 0.58);
+}
+
+/* ==================== GLOBAL ATELIER OVERRIDES ==================== */
+body.at-mode {
+  display: block !important;
+  height: auto !important;
+  min-height: 100vh;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background: var(--at-bg) !important;
+  color: var(--at-ink) !important;
+  font-family: var(--at-font-sans) !important;
+  transition: background 0.65s cubic-bezier(0.22, 1, 0.36, 1), color 0.45s ease;
+  padding-bottom: 120px !important;
+}
+
+/* Hide legacy desktop sidebar & topbar in Atelier mode (kept in DOM for backward compatibility) */
+body.at-mode #ws-sidebar,
+body.at-mode #ws-topbar,
+body.at-mode > header.nav,
+body.at-mode > footer {
+  display: none !important;
+}
+
+/* Remap workstation & sx2 variables dynamically to the active Act palette! */
+body.at-mode {
+  --ws-bg: var(--at-bg);
+  --ws-surface-1: var(--at-surface);
+  --ws-surface-2: var(--at-surface-2);
+  --ws-surface-3: var(--at-surface-2);
+  --ws-surface-hover: var(--at-surface-2);
+  --ws-text-1: var(--at-ink);
+  --ws-text-2: var(--at-ink-muted);
+  --ws-text-3: var(--at-ink-muted);
+  --ws-accent: var(--at-accent);
+  --ws-accent-dim: var(--at-accent-glow);
+  --ws-border: var(--at-border);
+  --ws-border-strong: var(--at-border-strong);
+}
+
+/* Ensure Act III (Light Mode) tables, text, and inputs stay razor-sharp & legible */
+body.at-mode[data-act="3"] .sx2-card,
+body.at-mode[data-act="3"] .ws-pane,
+body.at-mode[data-act="3"] .ws-metric,
+body.at-mode[data-act="3"] .ws-diag-box,
+body.at-mode[data-act="3"] .sx2-kpi {
+  background: #FFFFFF !important;
+  color: #161418 !important;
+  border-color: rgba(22, 20, 24, 0.14) !important;
+  box-shadow: 0 10px 30px rgba(22, 20, 24, 0.05) !important;
+}
+body.at-mode[data-act="3"] .sx2-table th,
+body.at-mode[data-act="3"] .sx2-table td,
+body.at-mode[data-act="3"] .ws-kv-table th,
+body.at-mode[data-act="3"] .ws-kv-table td,
+body.at-mode[data-act="3"] p,
+body.at-mode[data-act="3"] li {
+  color: #1F1C22;
+}
+body.at-mode[data-act="3"] .ws-seq-box,
+body.at-mode[data-act="3"] pre {
+  background: #18141A !important;
+  color: #FFE4CC !important;
+}
+
+/* ==================== 1. FIRST-LOAD 3D NIGHT & BURGUNDY INTRO CURTAIN ==================== */
+#atelier-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at 50% 42%, #3D0716 0%, #16050B 48%, #07060A 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#atelier-intro.at-intro-hidden {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+#atelier-intro-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.at-intro-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(245, 242, 235, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 242, 235, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+  pointer-events: none;
+}
+
+.at-intro-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 24px;
+  max-width: 960px;
+  perspective: 1100px;
+}
+
+.at-intro-eyebrow {
+  font-family: var(--at-font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #E3A7B5;
+  margin: 0 0 18px;
+}
+
+/* Real 3D Extruded Night & Burgundy Name Sculpture */
+.at-intro-name-3d {
+  font-family: var(--at-font-display);
+  font-size: clamp(2.6rem, 7.2vw, 6.2rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0;
+  color: #F6ECE6;
+  transform-style: preserve-3d;
+  transition: transform 0.14s ease-out;
+  text-shadow:
+    0 1px 0 #7C1028,
+    0 2px 0 #6C0D22,
+    0 3px 0 #5C0A1C,
+    0 4px 0 #4D0817,
+    0 5px 0 #3E0612,
+    0 6px 0 #2F040E,
+    0 7px 0 #200209,
+    0 18px 42px rgba(124, 16, 40, 0.72),
+    0 0 65px rgba(158, 27, 50, 0.42);
+}
+
+.at-intro-name-ar {
+  font-family: var(--at-font-sans);
+  font-size: clamp(1.15rem, 2.4vw, 1.8rem);
+  font-weight: 600;
+  color: #F2D7DC;
+  margin: 14px 0 8px;
+  letter-spacing: 0.04em;
+  text-shadow: 0 4px 18px rgba(124, 16, 40, 0.65);
+}
+
+.at-intro-sub {
+  font-family: var(--at-font-mono);
+  font-size: 0.8rem;
+  color: rgba(245, 232, 234, 0.72);
+  letter-spacing: 0.14em;
+  margin: 0 0 30px;
+}
+
+.at-intro-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.at-intro-enter {
+  background: linear-gradient(135deg, #7C1028 0%, #4A0716 100%);
+  color: #F6ECE6;
+  border: 1px solid rgba(246, 236, 230, 0.35);
+  padding: 13px 34px;
+  border-radius: 999px;
+  font-family: var(--at-font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  box-shadow: 0 12px 34px rgba(124, 16, 40, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.at-intro-enter:hover {
+  transform: translateY(-2px);
+  border-color: #F6ECE6;
+  box-shadow: 0 16px 42px rgba(176, 22, 56, 0.72);
+}
+
+.at-intro-meta {
+  position: absolute;
+  bottom: 24px;
+  inset-inline: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--at-font-mono);
+  font-size: 0.7rem;
+  color: rgba(246, 236, 230, 0.55);
+  letter-spacing: 0.1em;
+  z-index: 2;
+}
+
+/* ==================== 2. MINIMAL ARCHITECTURAL TOP HEADER ==================== */
+#atelier-header {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  height: 60px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: color-mix(in srgb, var(--at-bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--at-border);
+}
+
+.at-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.at-brand-title {
+  font-family: var(--at-font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--at-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.at-brand-title span {
+  color: var(--at-accent);
+}
+.at-author-pill {
+  font-family: var(--at-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--at-border-strong);
+  color: var(--at-ink);
+  background: color-mix(in srgb, var(--at-accent) 14%, transparent);
+  white-space: nowrap;
+}
+
+.at-header-search {
+  flex: 1 1 240px;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--at-border);
+  background: color-mix(in srgb, var(--at-surface) 85%, transparent);
+}
+.at-header-search input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  color: var(--at-ink);
+  font-size: 0.82rem;
+  outline: none;
+  min-width: 0;
+}
+
+.at-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.at-pill-btn {
+  background: transparent;
+  color: var(--at-ink);
+  border: 1px solid var(--at-border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-family: var(--at-font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.at-pill-btn:hover {
+  border-color: var(--at-accent);
+  background: color-mix(in srgb, var(--at-accent) 14%, transparent);
+}
+
+/* ==================== 3. CINEMATIC 3D ACT HERO STAGE ==================== */
+#atelier-stage {
+  position: relative;
+  min-height: 330px;
+  padding: 28px 28px 22px;
+  border-bottom: 1px solid var(--at-border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+#atelier-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.at-stage-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1380px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.at-stage-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.at-act-kicker {
+  font-family: var(--at-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--at-accent);
+  margin: 0 0 8px;
+}
+
+.at-act-title {
+  font-family: var(--at-font-display);
+  font-size: clamp(2.1rem, 4.6vw, 4.1rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  margin: 0;
+  color: var(--at-ink);
+}
+
+.at-act-desc {
+  max-width: 640px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--at-ink-muted);
+  margin: 10px 0 0;
+}
+
+.at-palette-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--at-border);
+  background: color-mix(in srgb, var(--at-surface) 80%, transparent);
+  font-family: var(--at-font-mono);
+  font-size: 0.68rem;
+  color: var(--at-ink-muted);
+}
+.at-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+/* Effortless Sub-Module Navigation Strip inside each Act */
+.at-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.at-subnav-btn {
+  background: color-mix(in srgb, var(--at-surface) 82%, transparent);
+  color: var(--at-ink);
+  border: 1px solid var(--at-border);
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  backdrop-filter: blur(8px);
+}
+.at-subnav-btn:hover {
+  border-color: var(--at-accent);
+  transform: translateY(-1px);
+}
+.at-subnav-btn.active {
+  background: var(--at-accent);
+  color: #09090B;
+  border-color: var(--at-accent);
+  font-weight: 700;
+  box-shadow: 0 6px 22px var(--at-accent-glow);
+}
+body.at-mode[data-act="1"] .at-subnav-btn.active,
+body.at-mode[data-act="3"] .at-subnav-btn.active {
+  color: #FFFFFF;
+}
+.at-subnav-code {
+  font-family: var(--at-font-mono);
+  font-size: 0.67rem;
+  opacity: 0.78;
+}
+
+/* ==================== 4. MAIN WORKSPACE CONTAINER ==================== */
+body.at-mode > main {
+  height: auto !important;
+  overflow: visible !important;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 24px 28px 48px !important;
+  background: transparent !important;
+}
+
+body.at-mode > main > section.ws-view-active {
+  animation: at-fade-up 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes at-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== 5. ARC LIGHT-REACHING FLOATING BOTTOM DOCK (FROM VIDEO 2) ==================== */
+#atelier-dock-wrap {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 150;
+  width: min(640px, calc(100vw - 24px));
+  pointer-events: none;
+}
+
+#atelier-dock {
+  pointer-events: auto;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--at-surface) 88%, #000000 12%);
+  border: 1px solid var(--at-border-strong);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+/* The physically reactive light beam that reaches for the active/hovered Act */
+#atelier-dock-light {
+  position: absolute;
+  top: -28px;
+  left: 0;
+  width: 25%;
+  height: 120px;
+  background: radial-gradient(ellipse at 50% 35%, var(--at-accent-glow) 0%, transparent 72%);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.at-dock-tab {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 9px 6px;
+  color: var(--at-ink-muted);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+.at-dock-tab:hover {
+  color: var(--at-ink);
+}
+.at-dock-tab.active {
+  color: var(--at-ink);
+  background: color-mix(in srgb, var(--at-accent) 16%, transparent);
+  border-color: var(--at-border-strong);
+}
+
+.at-dock-num {
+  font-family: var(--at-font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  color: var(--at-accent);
+  font-weight: 700;
+}
+.at-dock-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 760px) {
+  #atelier-header { padding: 0 12px; gap: 8px; }
+  .at-author-pill { display: none; }
+  #atelier-stage { padding: 20px 14px 16px; min-height: 260px; }
+  body.at-mode > main { padding: 16px 12px 36px !important; }
+  .at-dock-label { font-size: 0.68rem; }
+  .at-intro-meta { flex-direction: column; gap: 6px; text-align: center; }
+}
+
+/* ==================== NIGHT & BURGUNDY ENHANCEMENT FOR REAL 3D STINGING SCORPION INTRO ==================== */
+#sting-intro.sting-intro {
+  background: radial-gradient(circle at 50% 45%, #2b0612 0%, #09060b 68%, #050408 100%) !important;
+}
+#sting-intro .intro-vignette {
+  background: linear-gradient(0deg, rgba(7, 5, 10, 0.94) 0%, transparent 32%, transparent 76%, rgba(16, 4, 10, 0.72) 100%),
+              radial-gradient(ellipse, transparent 36%, rgba(64, 7, 22, 0.55) 92%) !important;
+}
+#sting-intro .intro-wordmark span {
+  color: #dc143c !important;
+}
+#sting-intro .intro-progress span {
+  background: linear-gradient(90deg, #7c1028, #dc143c, #f6ece6) !important;
+}
+#sting-intro .intro-impact {
+  background: radial-gradient(circle at 50% 46%, rgba(190, 22, 58, 0.85), rgba(74, 7, 22, 0.45) 45%, transparent 70%) !important;
+}
+#sting-intro .at-intro-name-3d {
+  font-size: clamp(2.1rem, 5.2vw, 4.4rem) !important;
+  margin-bottom: 6px !important;
+}
+#sting-intro .at-intro-name-ar {
+  font-size: clamp(0.98rem, 1.8vw, 1.35rem) !important;
+  margin: 0 0 8px !important;
+}

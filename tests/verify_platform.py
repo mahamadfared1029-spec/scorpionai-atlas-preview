@@ -167,7 +167,7 @@ t = threading.Thread(target=server.serve_forever, daemon=True)
 t.start()
 
 urls_to_check = [
-    "index.html", "styles.css", "atlas_v2.css", "workstation_v5.css", "stats_engine.js", "atlas_v2_expansion.js", "atlas_v3_discovery.js", "atlas_v4_ecosystem.js", "atlas_v5_council.js", "workstation_v5.js", "data/iraq_kurdistan_scorpions.json", "data/v3_manifest.json", "data/v4_manifest.json", "data/v5_manifest.json", "app.js", "agent.js",
+    "index.html", "styles.css", "atlas_v2.css", "workstation_v5.css", "atelier_v6.css", "stats_engine.js", "atlas_v2_expansion.js", "atlas_v3_discovery.js", "atlas_v4_ecosystem.js", "atlas_v5_council.js", "workstation_v5.js", "atelier_v6.js", "data/iraq_kurdistan_scorpions.json", "data/v3_manifest.json", "data/v4_manifest.json", "data/v5_manifest.json", "app.js", "agent.js",
     "venomlab.js", "docking_twin.js", "reproducibility_center.js", "i18n.js",
     "data/atlas.json", "data/structure_registry.json", "data/module_registry.json",
     "data/species_taxonomy_registry.json", "data/research_gaps.json",
